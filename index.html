@@ -3,1127 +3,1663 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Unfiltered Mindsets — Brand Identity System v1.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<title>UNFILTERED — Brand Design System v3.1</title>
+<meta name="description" content="UNFILTERED — AI-Native Strategy Studio. Brand Design System: Volume 01 Foundation and Volume 02 Services &amp; Methodology."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
   --void:#080808;
-  --surface:#141414;
-  --card:#1a1a1a;
-  --border:#222;
-  --green:#39FF14;
-  --green-deep:#2DC110;
+  --surface:#0E0E0E;
+  --line:#1E1E1E;
+  --line-soft:#161616;
+  --signal:#39FF14;
   --white:#FFFFFF;
-  --grey:#888;
-  --red:#FF1744;
-  --blue:#1A9DE0;
-  --scan:#7EC8F0;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--void);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+  --ink-2:#9A9A9A;
+  --ink-3:#5E5E5E;
 
-/* NAV */
+  --f-display:'Space Grotesk',sans-serif;
+  --f-body:'IBM Plex Sans',sans-serif;
+  --f-mono:'IBM Plex Mono',monospace;
+
+  --gut:clamp(20px,5vw,64px);
+  --max:1180px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{
+  background:var(--void);color:var(--white);
+  font-family:var(--f-body);font-weight:300;
+  overflow-x:hidden;
+}
+::selection{background:var(--signal);color:var(--void);}
+
+/* ---------- NAV ---------- */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(8,8,8,0.95);
-  border-bottom:1px solid var(--border);
-  padding:0 40px;
-  display:flex;align-items:center;justify-content:space-between;height:56px;
-  backdrop-filter:blur(12px);
+  background:rgba(8,8,8,0.92);
+  border-bottom:1px solid var(--line);
+  padding:0 var(--gut);
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;backdrop-filter:blur(10px);
 }
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--white);}
-.nav-logo span{color:var(--green);}
-.nav-links{display:flex;gap:28px;}
+.nav-logo{
+  font-family:var(--f-display);font-weight:600;
+  font-size:15px;letter-spacing:0.22em;color:var(--white);
+  display:flex;align-items:center;gap:11px;white-space:nowrap;
+  flex-shrink:0;margin-right:30px;
+}
+.nav-logo svg{width:17px;height:17px;flex-shrink:0;}
+.nav-links{
+  display:flex;gap:17px;overflow-x:auto;scrollbar-width:none;
+  flex:1;min-width:0;justify-content:flex-end;
+}
+.nav-links::-webkit-scrollbar{display:none;}
 .nav-links a{
-  font-family:'Space Mono',monospace;font-size:9px;
-  letter-spacing:2px;text-transform:uppercase;
-  color:var(--grey);text-decoration:none;
-  transition:color 0.2s;
+  font-family:var(--f-mono);font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-3);text-decoration:none;white-space:nowrap;
+  transition:color 0.18s;padding:4px 0;
 }
-.nav-links a:hover{color:var(--green);}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--white);}
 
-/* HERO */
+/* ---------- HERO ---------- */
 .hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:80px 40px 60px;
-  position:relative;overflow:hidden;
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px var(--gut) 80px;max-width:var(--max);margin:0 auto;
 }
-.hero-bg{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(57,255,20,0.04) 0%, transparent 70%);
-  pointer-events:none;
+.hero-meta{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:0.24em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:56px;
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
 }
-.scan-lines{
-  position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(57,255,20,0.015) 2px,rgba(57,255,20,0.015) 4px);
-  pointer-events:none;
-}
-.brain-svg{
-  width:120px;height:120px;margin-bottom:32px;
-  filter:drop-shadow(0 0 20px rgba(57,255,20,0.6)) drop-shadow(0 0 40px rgba(57,255,20,0.3));
-  animation:brainpulse 3s ease-in-out infinite;
-}
-@keyframes brainpulse{0%,100%{filter:drop-shadow(0 0 20px rgba(57,255,20,0.6)) drop-shadow(0 0 40px rgba(57,255,20,0.3));}50%{filter:drop-shadow(0 0 30px rgba(57,255,20,0.9)) drop-shadow(0 0 60px rgba(57,255,20,0.5));}}
+.hero-meta .sig{color:var(--signal);}
 .hero h1{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(48px,8vw,96px);
-  letter-spacing:4px;line-height:1;
-  text-align:center;margin-bottom:8px;
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(38px,7.4vw,104px);
+  line-height:0.95;letter-spacing:-0.03em;
+  text-transform:uppercase;margin-bottom:48px;
 }
-.hero h1 span{color:var(--green);}
-.hero-sub{
-  font-family:'Space Mono',monospace;
-  font-size:11px;letter-spacing:4px;
-  color:var(--grey);text-transform:uppercase;
-  margin-bottom:48px;text-align:center;
+.hero h1 .quiet{color:var(--ink-3);}
+.hero-rule{border:none;border-top:1px solid var(--line);margin-bottom:36px;}
+.hero-def{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.hero-def dt{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:9px;
 }
-.hero-tagline{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:14px;letter-spacing:2px;
-  color:var(--grey);text-transform:uppercase;
-  border-top:1px solid var(--border);padding-top:24px;
-  text-align:center;
+.hero-def dd{font-size:15px;line-height:1.6;color:var(--white);font-weight:300;}
+.ready{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.2em;
+  color:var(--signal);margin-top:56px;
 }
-.version-badge{
-  position:absolute;bottom:32px;right:40px;
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--grey);letter-spacing:2px;
+.ready i{
+  display:inline-block;width:8px;height:14px;background:var(--signal);
+  vertical-align:-2px;margin-left:3px;animation:blink 1.6s steps(1) infinite;
+}
+@keyframes blink{0%,50%{opacity:1;}51%,100%{opacity:0;}}
+
+/* ---------- SECTION SHELL ---------- */
+.section{
+  max-width:var(--max);margin:0 auto;
+  padding:110px var(--gut);
+  scroll-margin-top:58px;
+  border-top:1px solid var(--line);
+}
+.sec-head{margin-bottom:64px;}
+.sec-num{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-num::before{content:"";width:30px;height:2px;background:var(--signal);flex-shrink:0;}
+.sec-title{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(28px,4.6vw,60px);line-height:1.02;
+  letter-spacing:-0.025em;text-transform:uppercase;max-width:18ch;
+  text-wrap:balance;
+}
+.sec-title .quiet{color:var(--ink-3);}
+.sec-standfirst{
+  font-size:clamp(16px,1.9vw,19px);line-height:1.55;color:var(--ink-2);
+  max-width:74ch;margin-top:18px;font-weight:300;
+}
+.sec-standfirst strong{color:var(--white);font-weight:500;}
+
+/* ---------- PROSE ---------- */
+.prose{max-width:66ch;}
+.prose p{font-size:16px;line-height:1.85;color:var(--ink-2);margin-bottom:22px;}
+.prose p.lead{font-size:19px;line-height:1.7;color:var(--white);}
+.prose p strong{color:var(--white);font-weight:500;}
+.prose p:last-child{margin-bottom:0;}
+.pull{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(22px,3.2vw,38px);line-height:1.15;letter-spacing:-0.015em;
+  text-transform:uppercase;color:var(--white);
+  border-left:2px solid var(--signal);padding-left:28px;
+  margin:56px 0;max-width:24ch;
 }
 
-/* SECTION WRAPPER */
-.section{padding:80px 40px;max-width:1100px;margin:0 auto;}
-.section-label{
-  font-family:'Space Mono',monospace;
-  font-size:10px;letter-spacing:4px;
-  color:var(--green);text-transform:uppercase;
-  margin-bottom:8px;
+/* ---------- PUNCH (deck device) ---------- */
+.punch{
+  margin-top:26px;font-family:var(--f-mono);font-size:13px;
+  letter-spacing:0.03em;color:var(--ink-3);text-transform:uppercase;
+  border-left:2px solid var(--line);padding-left:16px;
+  max-width:80ch;line-height:1.7;
 }
-.section-number{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--grey);letter-spacing:2px;margin-bottom:32px;
-}
-.section-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(32px,5vw,56px);
-  letter-spacing:3px;line-height:1;
-  margin-bottom:12px;
-}
-.section-title span{color:var(--green);}
-.section-subtitle{
-  font-size:13px;color:var(--grey);
-  letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:48px;
-  font-family:'Space Mono',monospace;
-}
-.divider{border:none;border-top:1px solid var(--border);margin:80px 0;}
+.punch b,.punch strong{color:var(--signal);font-weight:400;}
 
-/* PHILOSOPHY */
-.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px;}
-.phi-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:28px;border-radius:2px;
+/* ---------- COUPLETS (DNA / core belief) ---------- */
+.couplets{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.couplet{background:var(--void);padding:30px 26px;border-radius:12px;}
+.couplet h3{
+  font-family:var(--f-display);font-weight:500;font-size:17px;
+  line-height:1.25;letter-spacing:0.005em;text-transform:uppercase;margin-bottom:14px;
 }
-.phi-card-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
-}
-.phi-card-title{
-  font-family:'Bebas Neue',sans-serif;font-size:22px;
-  letter-spacing:2px;margin-bottom:12px;
-}
-.phi-card-body{font-size:13px;color:var(--grey);line-height:1.7;}
-.philosophy-main{
-  background:var(--surface);border:1px solid var(--border);
-  padding:40px;margin-bottom:32px;border-radius:2px;
-  border-left:3px solid var(--green);
-}
-.philosophy-main p{font-size:15px;line-height:1.8;color:#ccc;margin-bottom:16px;}
-.philosophy-main p:last-child{margin-bottom:0;}
-.anti-values{
-  background:var(--void);border:1px solid var(--red);
-  padding:24px;border-radius:2px;margin-top:24px;
-}
-.anti-values .label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--red);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
-}
-.anti-values p{font-size:13px;color:var(--grey);line-height:1.6;}
+.couplet h3 span{color:var(--signal);}
+.couplet p{font-size:14px;line-height:1.7;color:var(--ink-2);}
 
-/* LOGO */
-.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px;}
-.logo-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:32px 24px;border-radius:2px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:180px;gap:16px;
+/* ---------- LISTS ---------- */
+.stack-list{border-top:1px solid var(--line);}
+.stack-item{
+  border-bottom:1px solid var(--line);
+  padding:26px 0;
+  display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;
 }
-.logo-card.light-bg{background:#f0f0f0;}
-.logo-card-num{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:2px;align-self:flex-start;
+.stack-item .idx{
+  font-family:var(--f-mono);font-size:14px;letter-spacing:0.12em;
+  color:var(--signal);padding-top:2px;font-variant-numeric:tabular-nums;
 }
-.logo-card.light-bg .logo-card-num{color:#080808;}
-.logo-card-desc{
-  font-size:11px;color:var(--grey);text-align:center;line-height:1.6;
-  font-family:'Space Mono',monospace;letter-spacing:0.5px;
+.stack-item h3{
+  font-family:var(--f-display);font-weight:700;font-size:17px;
+  letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:7px;
 }
-.logo-card.light-bg .logo-card-desc{color:#555;}
-.logo-wordmark{
-  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;
-  text-align:center;line-height:1.2;
-}
-.logo-wordmark.dark{color:#080808;}
-.logo-wordmark span.g{color:var(--green);}
-.logo-wordmark.dark span.g{color:var(--green-deep);}
-.logo-small-brain{
-  width:40px;height:40px;
-  filter:drop-shadow(0 0 8px rgba(57,255,20,0.5));
-}
-.bdr-mark{
-  font-family:'Bebas Neue',sans-serif;font-size:13px;
-  color:var(--scan);letter-spacing:2px;text-align:center;
-}
-.logo-rules{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
-.rule-block{background:var(--surface);padding:20px;border-radius:2px;}
-.rule-block.do{border-left:3px solid var(--green);}
-.rule-block.dont{border-left:3px solid var(--red);}
-.rule-title{
-  font-family:'Space Mono',monospace;font-size:9px;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
-}
-.rule-block.do .rule-title{color:var(--green);}
-.rule-block.dont .rule-title{color:var(--red);}
-.rule-item{font-size:12px;color:var(--grey);line-height:1.9;}
+.stack-item p{font-size:14px;line-height:1.7;color:var(--ink-2);max-width:62ch;}
 
-/* COLORS */
-.color-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:32px;}
-.color-swatch{border-radius:2px;overflow:hidden;border:1px solid var(--border);}
-.swatch-box{height:80px;width:100%;}
-.swatch-info{padding:10px 12px;background:var(--surface);}
-.swatch-name{
-  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;
-  display:block;margin-bottom:2px;
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.cell{background:var(--void);padding:26px 24px;border-radius:12px;}
+.cell .k{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.13em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:9px;
 }
-.swatch-hex{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--grey);letter-spacing:1px;
+.cell h3{
+  font-family:var(--f-display);font-weight:500;font-size:17px;
+  letter-spacing:0.03em;text-transform:uppercase;margin-bottom:10px;line-height:1.2;
 }
-.color-secondary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px;}
-.color-forbidden{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px;}
-.forbidden-swatch .swatch-box{position:relative;}
-.forbidden-swatch .swatch-box::after{
-  content:'×';position:absolute;inset:0;
+.cell p{font-size:13.5px;line-height:1.7;color:var(--ink-2);}
+.cell ul{list-style:none;}
+.cell li{font-size:13.5px;line-height:1.9;color:var(--ink-2);}
+
+/* ---------- PILLARS ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.pillar{background:var(--void);padding:34px 28px;border-radius:12px;}
+.pillar .big{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(30px,4vw,46px);letter-spacing:-0.03em;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.pill-sub{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:18px;
+}
+.pillar ul{list-style:none;margin-bottom:20px;}
+.pillar li em{color:var(--ink-3);font-style:normal;}
+.never span em{font-style:normal;color:#3E3E3E;}
+.pillar li{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink-2);line-height:2.1;
+}
+.pillar p{font-size:13.5px;line-height:1.7;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px;}
+
+/* ---------- ARCHITECTURE ---------- */
+.arch-master{
+  border:1px solid var(--line);padding:40px;
+  display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:1px;
+}
+.arch-master svg{width:46px;height:46px;flex-shrink:0;}
+.arch-master .nm{
+  font-family:var(--f-display);font-weight:600;
+  font-size:clamp(26px,3.6vw,40px);letter-spacing:0.14em;text-transform:uppercase;
+}
+.arch-master .ds{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-top:8px;
+}
+.verticals{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.vert{background:var(--void);padding:24px 20px;border-radius:12px;}
+.vert .lyr{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:12px;
+}
+.vert h3{
+  font-family:var(--f-display);font-weight:500;font-size:16px;
+  letter-spacing:0.04em;text-transform:uppercase;margin-bottom:10px;
+}
+.vert h3 span{color:var(--signal);}
+.vert p{font-size:13px;line-height:1.65;color:var(--ink-2);}
+
+/* ---------- RULE BLOCK ---------- */
+.naming-block{border:1px solid var(--line);padding:26px 28px;border-radius:12px;}
+.naming-title{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:18px;
+}
+.naming-rule{
+  position:relative;padding-left:20px;
+  margin-bottom:10px;font-size:13.5px;color:var(--ink-2);line-height:1.75;
+}
+.naming-rule:last-child{margin-bottom:0;}
+.naming-rule::before{content:'→';color:var(--signal);position:absolute;left:0;top:0;font-size:11px;}
+.naming-rule strong{color:var(--white);font-weight:500;}
+
+/* ---------- VOICE COMPARISON ---------- */
+.vs{border-top:1px solid var(--line);}
+.vs-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line);border-bottom:1px solid var(--line);
+}
+.vs-cell{background:var(--void);padding:26px 24px;}
+.vs-cell .tag{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.vs-cell.weak .tag{color:var(--ink-3);}
+.vs-cell.good .tag{color:var(--signal);}
+.vs-cell p{font-size:14.5px;line-height:1.7;}
+.vs-cell.weak p{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(154,154,154,0.3);}
+.vs-cell.good p{color:var(--white);}
+
+/* ---------- SPEC ROWS ---------- */
+.spec{border-top:1px solid var(--line);}
+.spec-row{
+  border-bottom:1px solid var(--line);padding:20px 0;
+  display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:baseline;
+}
+.spec-row dt{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--signal);
+}
+.spec-row dd{font-size:14.5px;line-height:1.75;color:var(--ink-2);}
+.spec-row dd strong{color:var(--white);font-weight:500;}
+.spec-row dd code{font-family:var(--f-mono);font-size:13px;color:var(--white);}
+
+/* ---------- SWATCHES ---------- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:28px;}
+.sw{background:var(--void);}
+.sw .chip{height:130px;border-bottom:1px solid var(--line);}
+.sw .meta{padding:20px 22px;}
+.sw .nm{font-family:var(--f-display);font-weight:500;font-size:15px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+.sw .hex{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);letter-spacing:0.08em;margin-bottom:10px;}
+.sw p{font-size:13px;line-height:1.65;color:var(--ink-2);}
+
+/* ---------- TYPE SPECIMENS ---------- */
+.type-spec{border-bottom:1px solid var(--line);padding:34px 0;}
+.type-spec:first-of-type{border-top:1px solid var(--line);}
+.type-spec .role{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:20px;
+}
+.sp-display{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,4.6vw,54px);line-height:1.02;letter-spacing:-0.02em;text-transform:uppercase;}
+.sp-body{font-family:var(--f-body);font-weight:300;font-size:17px;line-height:1.8;color:var(--ink-2);max-width:62ch;}
+.sp-mono{font-family:var(--f-mono);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);}
+.type-spec .note{font-size:13px;line-height:1.7;color:var(--ink-3);margin-top:18px;max-width:60ch;}
+
+/* ---------- MARK ---------- */
+.mark-lab{
+  display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;
+  border:1px solid var(--line);padding:44px;margin-bottom:1px;
+}
+.mark-frame{
+  border:1px dashed rgba(57,255,20,0.28);padding:44px;
   display:flex;align-items:center;justify-content:center;
-  font-size:32px;color:rgba(255,255,255,0.6);
-  font-family:'Bebas Neue',sans-serif;
 }
-.color-ratio{
-  background:var(--surface);border:1px solid var(--border);
-  padding:20px 24px;margin-top:24px;
-  display:flex;align-items:center;gap:24px;
-  border-radius:2px;
+.mark-frame svg{width:110px;height:110px;}
+.mark-sizes{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;}
+.mark-size{text-align:center;}
+.mark-size .box{background:var(--void);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.mark-size .box.circ{border-radius:50%;}
+.mark-size .box svg{width:64%;height:64%;}
+.mark-size .cap{font-family:var(--f-mono);font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);margin-top:10px;}
+.lockups{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.lock{background:var(--void);padding:36px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;min-height:210px;}
+.lock.light{background:#FFFFFF;}
+.lock .lbl{font-family:var(--f-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--signal);align-self:flex-start;}
+.lock.light .lbl{color:#080808;}
+.lock svg{width:40px;height:40px;}
+.lock .wm{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:0.2em;text-transform:uppercase;text-align:center;line-height:1.3;}
+.lock.light .wm{color:#080808;}
+.lock .wm span{display:block;font-size:11px;letter-spacing:0.24em;color:var(--signal);margin-top:4px;font-weight:400;}
+.lock .cap{font-family:var(--f-mono);font-size:9.5px;line-height:1.7;color:var(--ink-3);text-align:center;letter-spacing:0.04em;}
+.lock.light .cap{color:#555;}
+
+/* ---------- PLATFORMS ---------- */
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.plat{background:var(--void);padding:24px 22px;border-radius:12px;}
+.plat .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.plat h3{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;}
+.plat .st{font-family:var(--f-mono);font-size:8.5px;letter-spacing:0.14em;padding:3px 7px;border:1px solid var(--line);color:var(--ink-3);}
+.plat .st.live{color:var(--signal);border-color:rgba(57,255,20,0.35);}
+.plat .dim{font-family:var(--f-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
+.plat .fld{border-top:1px solid var(--line-soft);padding-top:13px;margin-top:13px;}
+.plat .fld label{font-family:var(--f-mono);font-size:8.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:7px;}
+.plat .fld p{font-size:12.5px;line-height:1.65;color:var(--ink-2);white-space:pre-line;}
+
+/* ---------- TABLE ---------- */
+.tbl-wrap{border:1px solid var(--line);overflow-x:auto;border-radius:12px;}
+table{width:100%;border-collapse:collapse;}
+th{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--signal);text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:400;
 }
-.ratio-bar{
-  flex:1;height:12px;border-radius:6px;overflow:hidden;
-  display:flex;
-}
-.ratio-bar div{height:100%;}
-.ratio-label{
-  font-family:'Space Mono',monospace;font-size:10px;
-  color:var(--grey);letter-spacing:1px;white-space:nowrap;
-}
-.color-sub-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:3px;text-transform:uppercase;
-  margin:24px 0 12px;
-}
-.color-forbidden-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--red);letter-spacing:3px;text-transform:uppercase;
-  margin:24px 0 12px;
+td{padding:15px 20px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-2);line-height:1.55;}
+td.f{font-family:var(--f-mono);font-size:12px;color:var(--white);white-space:nowrap;}
+td.d{font-family:var(--f-mono);font-size:12px;color:var(--signal);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+
+/* ---------- NEVER ---------- */
+.never{display:flex;flex-wrap:wrap;gap:9px;}
+.never span{border-radius:20px;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.08em;
+  padding:8px 13px;border:1px solid var(--line);color:var(--ink-3);
 }
 
-/* TYPOGRAPHY */
-.type-block{
-  background:var(--surface);border:1px solid var(--border);
-  padding:32px;margin-bottom:20px;border-radius:2px;
+/* ---------- VOLUME BREAK ---------- */
+.vol-break{
+  border-top:1px solid var(--line);
+  padding:130px var(--gut);max-width:var(--max);margin:0 auto;
 }
-.type-specimen{margin-bottom:20px;}
-.type-meta{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
-  border-top:1px solid var(--border);padding-top:20px;margin-top:20px;
+.vol-kicker{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:0.24em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:32px;
 }
-.type-meta-item label{
-  font-family:'Space Mono',monospace;font-size:8px;
-  color:var(--green);letter-spacing:2px;text-transform:uppercase;
-  display:block;margin-bottom:4px;
+.vol-break h2{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(32px,6vw,80px);line-height:1;letter-spacing:-0.025em;
+  text-transform:uppercase;margin-bottom:32px;max-width:15ch;
 }
-.type-meta-item span{font-size:11px;color:var(--grey);}
-.h1-specimen{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(36px,6vw,72px);letter-spacing:3px;
-  line-height:1;
+.vol-break h2 .g{color:var(--ink-3);}
+.vol-break p{font-size:clamp(15px,1.8vw,19px);line-height:1.7;color:var(--ink-2);max-width:58ch;}
+
+/* ---------- PROVISIONAL NOTICE ---------- */
+.provisional{border:1px solid var(--signal);padding:24px 28px;margin-top:44px;max-width:62ch;border-radius:12px;}
+.provisional-tag{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:14px;
 }
-.h2-specimen{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(24px,4vw,40px);letter-spacing:2px;
-  line-height:1;
-}
-.h2-specimen span{color:var(--green);}
-.lead-specimen{
-  font-family:'Space Grotesk',sans-serif;font-size:18px;
-  font-weight:400;line-height:1.7;color:#ccc;
-}
-.label-specimen{
-  font-family:'Space Mono',monospace;font-size:11px;
-  letter-spacing:4px;text-transform:uppercase;
-  color:var(--green);
-}
-.type-hierarchy-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--grey);letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:8px;
+.provisional p{font-size:14px;line-height:1.75;color:var(--ink-2);max-width:none;}
+.provisional p strong{color:var(--white);font-weight:500;}
+.section.prov{position:relative;}
+.section.prov::before{
+  content:'PROVISIONAL';
+  position:absolute;top:0;left:var(--gut);
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.22em;
+  color:var(--signal);border:1px solid var(--signal);
+  padding:3px 9px;transform:translateY(-50%);background:var(--void);
 }
 
-/* EFFECTS */
-.effects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.effect-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:32px 24px;border-radius:2px;min-height:180px;
-  display:flex;flex-direction:column;justify-content:space-between;
+/* ---------- OFFER BLOCKS ---------- */
+.offer{border:1px solid var(--line);margin-top:32px;border-radius:14px;overflow:hidden;}
+.offer-head{
+  padding:30px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;
 }
-.effect-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+.offer-tag{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:12px;
 }
-.effect-demo{flex:1;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-.effect-desc{font-size:11px;color:var(--grey);line-height:1.6;}
-.glitch-text{
-  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;
-  position:relative;color:var(--white);
-  animation:glitch 3s infinite;
+.offer-name{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(22px,3vw,34px);letter-spacing:-0.025em;text-transform:uppercase;line-height:1;
 }
-@keyframes glitch{
-  0%,92%,100%{text-shadow:none;transform:none;}
-  93%{text-shadow:-3px 0 var(--red),3px 0 var(--scan);transform:skewX(-2deg);}
-  95%{text-shadow:3px 0 var(--red),-3px 0 var(--scan);transform:skewX(2deg);}
-  97%{text-shadow:-2px 0 var(--red),2px 0 var(--scan);transform:none;}
+.offer-q{
+  font-size:15px;line-height:1.6;color:var(--white);
+  max-width:38ch;text-align:right;font-weight:300;
 }
-.neon-demo{
-  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;
-  color:var(--green);
-  text-shadow:0 0 10px var(--green),0 0 20px var(--green),0 0 40px rgba(57,255,20,0.5);
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);}
+.offer-col{background:var(--void);padding:24px 28px;}
+.offer-col .ok{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:13px;
 }
-.scanlines-demo{
-  width:100%;height:60px;
-  background:var(--void);
-  position:relative;overflow:hidden;
+.offer-col p{font-size:13.5px;line-height:1.75;color:var(--ink-2);}
+.offer-col p strong{color:var(--white);font-weight:500;}
+
+/* ---------- OPEN QUESTIONS ---------- */
+.open{border:1px solid var(--signal);padding:34px;border-radius:14px;}
+.open .hd{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--signal);margin-bottom:22px;
 }
-.scanlines-demo::after{
-  content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(126,200,240,0.12) 3px,rgba(126,200,240,0.12) 4px);
+.open-item{border-top:1px solid var(--line);padding:20px 0;}
+.open-item:first-of-type{border-top:none;padding-top:0;}
+.open-item h4{font-family:var(--f-display);font-weight:500;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:9px;}
+.open-item p{font-size:14px;line-height:1.75;color:var(--ink-2);}
+.open-item p strong{color:var(--white);font-weight:500;}
+
+/* ---------- NORTH STAR ---------- */
+.northstar{
+  border-top:1px solid var(--line);
+  padding:130px var(--gut);text-align:center;
 }
-.scanlines-demo::before{
-  content:'EXECUTE.';
-  font-family:'Bebas Neue',sans-serif;font-size:28px;
-  letter-spacing:3px;color:var(--scan);
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  text-shadow:0 0 8px var(--scan);z-index:1;
+.northstar h2{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(28px,5.6vw,74px);line-height:1.02;letter-spacing:-0.025em;
+  text-transform:uppercase;max-width:16ch;margin:0 auto 40px;
+}
+.northstar h2 .g{color:var(--signal);}
+.northstar p{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--ink-3);line-height:2.2;
 }
 
-/* VOICE */
-.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;}
-.voice-card{background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:2px;}
-.voice-card.good{border-left:3px solid var(--green);}
-.voice-card.bad{border-left:3px solid var(--red);}
-.voice-tag{
-  font-family:'Space Mono',monospace;font-size:9px;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
-}
-.voice-card.good .voice-tag{color:var(--green);}
-.voice-card.bad .voice-tag{color:var(--red);}
-.voice-quote{font-size:14px;line-height:1.7;font-style:italic;color:#ccc;}
-.tone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
-.tone-card{background:var(--surface);border:1px solid var(--border);padding:24px;border-radius:2px;}
-.tone-num{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:2px;margin-bottom:8px;
-}
-.tone-title{
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:8px;
-}
-.tone-body{font-size:12px;color:var(--grey);line-height:1.6;}
-.word-lists{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
-.word-list{background:var(--surface);padding:24px;border-radius:2px;}
-.word-list.use{border-left:3px solid var(--green);}
-.word-list.never{border-left:3px solid var(--red);}
-.word-list-title{
-  font-family:'Space Mono',monospace;font-size:9px;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
-}
-.word-list.use .word-list-title{color:var(--green);}
-.word-list.never .word-list-title{color:var(--red);}
-.words{display:flex;flex-wrap:wrap;gap:8px;}
-.word-tag{
-  font-family:'Space Mono',monospace;font-size:10px;
-  padding:4px 10px;border-radius:2px;letter-spacing:1px;
-}
-.word-list.use .word-tag{background:rgba(57,255,20,0.1);color:var(--green);border:1px solid rgba(57,255,20,0.2);}
-.word-list.never .word-tag{background:rgba(255,23,68,0.1);color:var(--grey);border:1px solid rgba(255,23,68,0.15);text-decoration:line-through;}
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:60px var(--gut);max-width:var(--max);margin:0 auto;}
+.foot-top{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.foot-top svg{width:26px;height:26px;}
+.foot-top .nm{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:0.2em;text-transform:uppercase;}
+.foot-meta{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--f-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);}
+.foot-ver{margin-top:36px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.16em;color:#2A2A2A;text-transform:uppercase;}
 
-/* FORMATS */
-.formats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-.format-card{border-radius:2px;overflow:hidden;border:1px solid var(--border);aspect-ratio:1;}
-.format-01{background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
-.format-01-text{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;line-height:1.1;}
-.format-01-text span{color:var(--green);}
-.format-01-hash{font-family:'Space Mono',monospace;font-size:8px;color:var(--grey);letter-spacing:2px;margin-top:12px;}
-.format-02{background:var(--void);padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
-.format-02-label{font-family:'Space Mono',monospace;font-size:8px;color:var(--green);letter-spacing:2px;}
-.format-02-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;line-height:1.1;margin:8px 0;}
-.format-02-body{font-size:9px;color:var(--grey);line-height:1.5;}
-.format-02-url{font-family:'Space Mono',monospace;font-size:7px;color:var(--grey);letter-spacing:1px;}
-.format-03{background:var(--void);padding:14px;display:flex;flex-direction:column;gap:4px;justify-content:center;}
-.format-03-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
-.format-03-old{background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.3);padding:6px 8px;font-size:9px;color:var(--grey);}
-.format-03-new{background:rgba(57,255,20,0.1);border:1px solid rgba(57,255,20,0.3);padding:6px 8px;font-size:9px;color:var(--green);}
-.format-03-label{font-family:'Space Mono',monospace;font-size:7px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
-.format-04{background:var(--void);padding:16px;display:flex;flex-direction:column;justify-content:center;}
-.format-04-bar{width:3px;height:40px;background:var(--green);float:left;margin-right:10px;}
-.format-04-quote{font-size:10px;font-style:italic;color:#ccc;line-height:1.5;margin-bottom:12px;}
-.format-04-name{font-family:'Space Mono',monospace;font-size:8px;color:var(--green);letter-spacing:2px;}
-
-/* STORYTELLING */
-.arc-grid{display:flex;gap:0;margin-bottom:40px;overflow:hidden;border-radius:2px;border:1px solid var(--border);}
-.arc-step{
-  flex:1;padding:24px 16px;background:var(--surface);
-  border-right:1px solid var(--border);
-  position:relative;
-}
-.arc-step:last-child{border-right:none;}
-.arc-arrow{
-  position:absolute;right:-10px;top:50%;transform:translateY(-50%);
-  width:0;height:0;
-  border-top:8px solid transparent;
-  border-bottom:8px solid transparent;
-  border-left:10px solid var(--green);
-  z-index:2;
-}
-.arc-step:last-child .arc-arrow{display:none;}
-.arc-num{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:2px;margin-bottom:8px;
-}
-.arc-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;margin-bottom:8px;}
-.arc-body{font-size:11px;color:var(--grey);line-height:1.6;}
-.frameworks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.framework-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:24px;border-radius:2px;
-}
-.framework-num{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:2px;margin-bottom:8px;
-}
-.framework-title{
-  font-family:'Bebas Neue',sans-serif;font-size:20px;
-  letter-spacing:2px;margin-bottom:10px;
-}
-.framework-body{font-size:12px;color:var(--grey);line-height:1.6;}
-
-/* TOUCHPOINTS */
-.touchpoints-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.tp-card{
-  background:var(--surface);border:1px solid var(--border);
-  padding:24px;border-radius:2px;
-}
-.tp-icon{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
-}
-.tp-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:16px;}
-.tp-rule{
-  display:flex;align-items:flex-start;gap:8px;
-  margin-bottom:8px;font-size:11px;color:var(--grey);line-height:1.5;
-}
-.tp-rule::before{content:'→';color:var(--green);flex-shrink:0;font-size:10px;margin-top:1px;}
-
-/* FOOTER */
-footer{
-  background:var(--void);border-top:1px solid var(--border);
-  padding:60px 40px;text-align:center;
-}
-.footer-brain{
-  width:60px;height:60px;margin:0 auto 24px;
-  filter:drop-shadow(0 0 12px rgba(57,255,20,0.4));
-}
-.footer-name{
-  font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;
-  margin-bottom:8px;
-}
-.footer-name span{color:var(--green);}
-.footer-tagline{
-  font-family:'Space Grotesk',sans-serif;font-size:12px;
-  color:var(--grey);letter-spacing:3px;text-transform:uppercase;
-  margin-bottom:24px;
-}
-.footer-links{
-  display:flex;gap:24px;justify-content:center;
-  font-family:'Space Mono',monospace;font-size:10px;color:var(--grey);letter-spacing:1px;
-}
-.footer-version{
-  margin-top:40px;
-  font-family:'Space Mono',monospace;font-size:9px;color:var(--border);letter-spacing:2px;
-}
-
-/* MANIFESTO BAND */
-.manifesto-band{
-  background:var(--green);padding:20px 40px;
-  text-align:center;
-}
-.manifesto-band p{
-  font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,3vw,28px);
-  letter-spacing:4px;color:var(--void);
-}
-
-/* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
 .reveal.visible{opacity:1;transform:none;}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  .ready i{animation:none;}
+  html{scroll-behavior:auto;}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .hero-def{grid-template-columns:1fr;gap:22px;}
+  .cols-3,.pillars,.swatches,.plats,.lockups,.verticals{grid-template-columns:repeat(2,1fr);}
+  .mark-lab{grid-template-columns:1fr;gap:32px;}
+  .spec-row{grid-template-columns:1fr;gap:8px;}
+}
+@media (max-width:680px){
+  nav{height:auto;flex-direction:column;align-items:flex-start;gap:8px;padding-top:11px;padding-bottom:11px;}
+  .nav-links{width:100%;gap:16px;}
+  .section{padding:72px var(--gut);}
+  .couplets,.cols-3,.pillars,.swatches,.plats,.lockups,.verticals,.vs-row{grid-template-columns:1fr;}
+  .stack-item{grid-template-columns:44px 1fr;gap:14px;}
+  .pull{padding-left:20px;margin:40px 0;}
+}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none;}</style></noscript>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- MARK — geometry locked to Brand_Kit/_source_brand-template.html
+     ring Ø = s · stroke = .043s · dot Ø = .10s · stem = .088s × .365s -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57.4" stroke="#39FF14" stroke-width="5.2" fill="none"/>
+    <circle cx="60" cy="38.8" r="6" fill="#39FF14"/>
+    <rect x="54.7" y="53.2" width="10.6" height="43.8" rx="5.3" fill="#39FF14"/>
+  </symbol>
+  <symbol id="mk-w" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57.4" stroke="#FFFFFF" stroke-width="5.2" fill="none"/>
+    <circle cx="60" cy="38.8" r="6" fill="#FFFFFF"/>
+    <rect x="54.7" y="53.2" width="10.6" height="43.8" rx="5.3" fill="#FFFFFF"/>
+  </symbol>
+  <symbol id="mk-k" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57.4" stroke="#080808" stroke-width="5.2" fill="none"/>
+    <circle cx="60" cy="38.8" r="6" fill="#080808"/>
+    <rect x="54.7" y="53.2" width="10.6" height="43.8" rx="5.3" fill="#080808"/>
+  </symbol>
+</svg>
+
 <nav>
-  <div class="nav-logo">UNFILTERED<span>.</span>MINDSETS</div>
+  <div class="nav-logo"><svg><use href="#mk"/></svg>UNFILTERED</div>
   <div class="nav-links">
-    <a href="#philosophy">01 Philosophy</a>
-    <a href="#logo">02 Logo</a>
-    <a href="#colors">03 Colors</a>
-    <a href="#typography">04 Typography</a>
-    <a href="#effects">05 Effects</a>
-    <a href="#voice">06 Voice</a>
-    <a href="#formats">07 Formats</a>
-    <a href="#storytelling">08 Storytelling</a>
-    <a href="#touchpoints">09 Touchpoints</a>
+    <a href="#era">01 Era</a>
+    <a href="#belief">02 Belief</a>
+    <a href="#ai-native">03 AI-Native</a>
+    <a href="#work">04 Work</a>
+    <a href="#positioning">05 Positioning</a>
+    <a href="#values">06 Values</a>
+    <a href="#principles">07 Principles</a>
+    <a href="#manifesto">08 Manifesto</a>
+    <a href="#voice">09 Voice</a>
+    <a href="#visual">10 Visual</a>
+    <a href="#mark">11 Mark</a>
+    <a href="#avatars">12 Avatars</a>
+    <a href="#publishing">13 Publishing</a>
+    <a href="#never">14 Never</a>
+    <a href="#offer">15 Offer</a>
+    <a href="#services">16 Services</a>
+    <a href="#engagement">17 Engagement</a>
+    <a href="#mindsets">18 Mindsets</a>
+    <a href="#decisions">19 Decisions</a>
+    <a href="#volume03">20 Volume 03</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="scan-lines"></div>
-  <svg class="brain-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" fill="#39FF14" opacity="0.15"/>
-    <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" stroke="#39FF14" stroke-width="2" fill="none"/>
-    <line x1="60" y1="10" x2="60" y2="100" stroke="#39FF14" stroke-width="1.5" opacity="0.8"/>
-    <path d="M60 25 Q45 30 40 45 Q38 55 42 65" stroke="#39FF14" stroke-width="1.2" fill="none" opacity="0.6"/>
-    <path d="M60 25 Q75 30 80 45 Q82 55 78 65" stroke="#39FF14" stroke-width="1.2" fill="none" opacity="0.6"/>
-    <circle cx="35" cy="50" r="4" fill="none" stroke="#39FF14" stroke-width="1" opacity="0.5"/>
-    <circle cx="85" cy="50" r="4" fill="none" stroke="#39FF14" stroke-width="1" opacity="0.5"/>
-    <path d="M35 50 L40 50 M80 50 L85 50" stroke="#39FF14" stroke-width="1" opacity="0.4"/>
-    <path d="M45 70 Q50 78 60 80 Q70 78 75 70" stroke="#39FF14" stroke-width="1.2" fill="none" opacity="0.6"/>
-  </svg>
-  <h1>BRAND <span>IDENTITY</span><br>SYSTEM</h1>
-  <p class="hero-sub">UNFILTERED MINDSETS · V1.0</p>
-  <p class="hero-tagline">Humanizing the future of business through radical truth.</p>
-  <div class="version-badge">BRAND IDENTITY SYSTEM — V1.0</div>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-meta">
+    <span>Brand Design System</span><span class="sig">/</span>
+    <span>Version 3.1</span><span class="sig">/</span>
+    <span>Vol. 01 Foundation · Vol. 02 Services &amp; Methodology</span><span class="sig">/</span>
+    <span>Core system approved · further volumes in development</span>
+  </div>
+  <h1>The world has enough noise.<br><span class="quiet">We build clarity.</span></h1>
+  <hr class="hero-rule"/>
+  <dl class="hero-def">
+    <div><dt>Masterbrand</dt><dd>UNFILTERED</dd></div>
+    <div><dt>Category</dt><dd>AI-Native Strategy Studio</dd></div>
+    <div><dt>Philosophy</dt><dd>A way of thinking.</dd></div>
+  </dl>
+  <div class="ready">READY<i></i></div>
+</header>
+
+<!-- ================= 01 ERA ================= -->
+<section class="section" id="era">
+  <div class="sec-head reveal">
+    <div class="sec-num">01 — The Era</div>
+    <h2 class="sec-title">Creation became abundant. <span class="quiet">Judgment became scarce.</span></h2>
+    <p class="sec-standfirst">Every industrial revolution changes what creates value. Artificial intelligence changes the equation once again.</p>
+  </div>
+
+  <div class="prose reveal">
+    <p class="lead">For years, organisations believed their biggest challenge was access to information. Today, information is infinite.</p>
+    <p>AI can generate strategies, reports, presentations, campaigns, software and content at a speed that was unimaginable only a few years ago. Yet organisations do not feel more certain. They feel overwhelmed.</p>
+    <p>Meetings multiply. Dashboards become more sophisticated. Reports become longer. Content becomes endless. But decisions do not necessarily become better. Somewhere along the way, we confused activity with progress, complexity with sophistication, and information with intelligence.</p>
+    <p>The Industrial Revolution rewarded production. The Internet rewarded access. Mobile rewarded accessibility. AI makes intelligence and creation abundant — and when creation becomes abundant, <strong>something else becomes scarce</strong>.</p>
+  </div>
+
+  <div class="pull reveal">Not the ability to generate answers. The ability to recognise which answer matters.</div>
+
+  <div class="cols-3 reveal">
+    <div class="cell">
+      <div class="k">The Noise Economy</div>
+      <h3>An economy of excess</h3>
+      <p>More information, content, dashboards, meetings, notifications, opinions, tools and AI — yet very little clarity.</p>
+    </div>
+    <div class="cell">
+      <div class="k">The Enemy</div>
+      <h3>Noise</h3>
+      <p>Noise is anything that obscures what matters. Duplicated work. Excessive reporting. Too many priorities. Unclear ownership. Fragmented technology. Conflicting incentives. Meetings without decisions.</p>
+    </div>
+    <div class="cell">
+      <div class="k">The Cost</div>
+      <h3>Decision friction</h3>
+      <p>The distance between knowing something and acting on it. UNFILTERED does not fight technology — it removes the complexity that stops technology, people and strategy from working together.</p>
+    </div>
+  </div>
 </section>
 
-<!-- 01 PHILOSOPHY -->
-<section class="section" id="philosophy">
+<!-- ================= 02 BELIEF ================= -->
+<section class="section" id="belief">
+  <div class="sec-head reveal">
+    <div class="sec-num">02 — Core Belief &amp; Brand DNA</div>
+    <h2 class="sec-title">Technology scales. <span class="quiet">Judgment differentiates.</span></h2>
+    <p class="sec-standfirst">Six statements that sit underneath every decision. They are not slogans — they are the reasoning the brand runs on.</p>
+  </div>
+
+  <div class="couplets reveal">
+    <div class="couplet">
+      <h3>Technology scales.<br><span>Judgment differentiates.</span></h3>
+      <p>Technology increases capacity. Judgment determines value.</p>
+    </div>
+    <div class="couplet">
+      <h3>Information is infinite.<br><span>Attention is finite.</span></h3>
+      <p>More information does not create better decisions. Focus does.</p>
+    </div>
+    <div class="couplet">
+      <h3>Thinking is a <span>competitive advantage.</span></h3>
+      <p>When tools become available to everyone, the quality of thinking becomes harder to copy.</p>
+    </div>
+    <div class="couplet">
+      <h3>Clarity is a <span>business asset.</span></h3>
+      <p>Clarity improves strategy, execution, culture, capital allocation and customer experience. Clarity compounds.</p>
+    </div>
+    <div class="couplet">
+      <h3>Silence creates <span>authority.</span></h3>
+      <p>We do not fill space simply because space exists.</p>
+    </div>
+    <div class="couplet">
+      <h3>Every system reflects <span>how people think.</span></h3>
+      <p>Bad systems often begin as unclear thinking made operational.</p>
+    </div>
+  </div>
+
+  <div class="pull reveal">AI creates answers. Humans create meaning.</div>
+
+  <div class="prose reveal">
+    <p><strong>Signal is not simply information.</strong> Signal is information that changes the decision. It is what deserves attention, what clarifies direction, what survives complexity, what matters now.</p>
+    <p><strong>Clarity is not a communication style.</strong> It is operating infrastructure. Clear strategy improves capital allocation. Clear priorities improve execution. Clear ownership improves accountability. Clear systems improve speed. Clear culture improves behaviour.</p>
+  </div>
+</section>
+
+<!-- ================= 03 AI-NATIVE ================= -->
+<section class="section" id="ai-native">
+  <div class="sec-head reveal">
+    <div class="sec-num">03 — What AI-Native Means</div>
+    <h2 class="sec-title">AI proposes. <span class="quiet">Humans judge.</span></h2>
+    <p class="sec-standfirst">AI-native does not mean using AI tools. It does not mean adding a chatbot, automating a workflow or generating more content.</p>
+  </div>
+
+  <div class="prose reveal">
+    <p>AI-native means designing organisations, decisions, workflows and systems with artificial intelligence embedded from the beginning. AI is not an add-on — it becomes part of the operating architecture.</p>
+    <p><strong>But architecture is not authority.</strong></p>
+  </div>
+
+  <div class="cols-3 reveal" style="margin-top:44px">
+    <div class="cell"><div class="k">Proposes / Judges</div><h3>AI proposes.<br>Humans judge.</h3><p>AI can surface patterns. It cannot own consequences.</p></div>
+    <div class="cell"><div class="k">Accelerates / Decides</div><h3>AI accelerates.<br>Humans decide.</h3><p>AI can generate possibilities. It cannot choose what an organisation should stand for.</p></div>
+    <div class="cell"><div class="k">Expands / Directs</div><h3>AI expands possibility.<br>Humans determine direction.</h3><p>AI can simulate scenarios. It cannot replace accountability.</p></div>
+  </div>
+
+  <div class="prose reveal" style="margin-top:56px">
+    <p>As machines become better at generating, human value moves upstream. Context matters more. Taste matters more. Judgment matters more. Responsibility matters more. The human role is not disappearing — it is becoming more important where it matters most: <strong>meaning, direction, choice</strong>.</p>
+  </div>
+
+  <div class="pull reveal">The opportunity is not to do the old work faster. It is to redesign the work itself.</div>
+
   <div class="reveal">
-    <div class="section-label">Brand Philosophy</div>
-    <div class="section-number">01 — THE DNA BEHIND EVERY DESIGN DECISION</div>
-    <h2 class="section-title">THE <span>REBEL</span> SAGE.</h2>
-    <p class="section-subtitle">Know the system. Break it with precision.</p>
+    <div class="sec-num" style="margin-bottom:26px">Strategy after AI</div>
+    <div class="prose">
+      <p>Strategy used to be constrained by the cost of analysis and production. Those constraints are disappearing. Strategy becomes <strong>less about producing documents and more about designing decisions</strong>. Less about annual planning, more about continuous sensemaking. Less about static recommendations, more about operating systems.</p>
+    </div>
+    <div class="cols-3" style="margin-top:32px">
+      <div class="cell"><ul><li>Sensemaking</li><li>Prioritisation</li></ul></div>
+      <div class="cell"><ul><li>Decision design</li><li>Systems thinking</li></ul></div>
+      <div class="cell"><ul><li>Operating model design</li><li>Continuous learning</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 WORK ================= -->
+<section class="section" id="work">
+  <div class="sec-head reveal">
+    <div class="sec-num">04 — What We Build</div>
+    <h2 class="sec-title">Better questions <span class="quiet">before better answers.</span></h2>
+    <p class="sec-standfirst">The question is no longer whether something can be built. The question is whether it deserves to be built.</p>
   </div>
 
-  <div class="philosophy-main reveal">
-    <p>Unfiltered Mindsets is not a consulting firm. It is a cultural intervention. Every visual choice must feel like it was made by someone who has seen the inside of a boardroom — and decided to blow it up.</p>
-    <p>The aesthetic is: <strong>cinematic honesty</strong>. Dark, high-contrast, intentional. Not nihilism — purpose. The black background is not emptiness; it is the void where corporate noise goes to die.</p>
-    <p>The brain is the brand. Half human, half machine. The tension between them is where the truth lives. Every visual element should echo this duality: organic versus systematic, human versus algorithmic, feeling versus data.</p>
+  <div class="cols-3 reveal">
+    <div class="cell"><div class="k">01</div><h3>Better thinking</h3><p>We help organisations frame the right problems, challenge assumptions and make complexity understandable.</p></div>
+    <div class="cell"><div class="k">02</div><h3>Better systems</h3><p>We design structures that turn strategic intent into repeatable action.</p></div>
+    <div class="cell"><div class="k">03</div><h3>Better organisations</h3><p>We connect people, technology and decision-making so organisations move with greater coherence.</p></div>
+  </div>
+  <div class="cols-3 reveal" style="border-top:none;grid-template-columns:1fr">
+    <div class="cell"><div class="k">04</div><h3>Better decisions</h3><p>We create the conditions for faster, clearer and more accountable choices.</p></div>
   </div>
 
-  <div class="philosophy-grid reveal">
-    <div class="phi-card">
-      <div class="phi-card-label">Core Archetype</div>
-      <div class="phi-card-title">THE REBEL SAGE</div>
-      <div class="phi-card-body">Knows the system. Breaks it with precision, not chaos. Confident, not arrogant. Truth-telling, not showboating.</div>
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">What we do not build</div>
+    <div class="never">
+      <span>Outputs for the sake of outputs</span>
+      <span>Content factories</span>
+      <span>Automated confusion</span>
+      <span>Technology where clarity is the real problem</span>
+      <span>Trends chased to appear current</span>
+      <span>AI theatre</span>
+      <span>Activity mistaken for progress</span>
     </div>
-    <div class="phi-card">
-      <div class="phi-card-label">Brand Feeling</div>
-      <div class="phi-card-title">UNCOMFORTABLE CLARITY</div>
-      <div class="phi-card-body">Like a cold shower. Like a mirror you didn't want to look in. Truthful, direct, and ultimately liberating.</div>
+  </div>
+</section>
+
+<!-- ================= 05 POSITIONING ================= -->
+<section class="section" id="positioning">
+  <div class="sec-head reveal">
+    <div class="sec-num">05 — Positioning &amp; Architecture</div>
+    <h2 class="sec-title">Think without filters. <span class="quiet">Act without friction.</span></h2>
+    <p class="sec-standfirst">UNFILTERED is the masterbrand. <em>AI-Native Strategy Studio</em> explains the category. <em>A way of thinking</em> expresses the philosophy. <em>Think Without Filters</em> is the intellectual invitation; <em>Act Without Friction</em> is the operational consequence.</p>
+  </div>
+
+  <div class="arch-master reveal">
+    <svg><use href="#mk"/></svg>
+    <div>
+      <div class="nm">UNFILTERED</div>
+      <div class="ds">AI-Native Strategy Studio · A way of thinking</div>
     </div>
-    <div class="phi-card" style="grid-column:1/-1;">
-      <div class="phi-card-label">Anti-Values — What We Reject</div>
-      <div class="anti-values">
-        <div class="label">FORBIDDEN</div>
-        <p>Padding. Vagueness. Green-shifting. 100-page decks. Soft fonts. Pastel palettes. Corporate ipsum. Synergy. Leverage. Holistic. Ecosystem. Stakeholder. Best practices. Paradigm shift. Scalable solution. Thought leader.</p>
+  </div>
+  <div class="punch reveal" style="margin-top:22px">The public name migrates to <b>UNFILTERED</b> — progressively, not overnight. Domains, handles and redirects are preserved where they carry equity. Mindsets keeps its keynote and thought-leadership history, and that history feeds the masterbrand. <b>This is a reveal, not a restyling.</b></div>
+
+  <div class="sec-num reveal" style="margin:44px 0 18px">Verticals — markets with sector authority</div>
+  <div class="verticals reveal">
+    <div class="vert"><div class="lyr">Vertical</div><h3>UNFILTERED <span>Hotels</span></h3><p>Hospitality strategy, operations and digital experience. Applies Think · Build · Scale to the sector with productised offers and its own cases.</p></div>
+    <div class="vert"><div class="lyr">Vertical</div><h3>UNFILTERED <span>Restaurants</span></h3><p>Food, hospitality and guest experience. Same operating system, sector-specific expertise.</p></div>
+  </div>
+
+  <div class="sec-num reveal" style="margin:44px 0 18px">Commercial platforms — direct revenue</div>
+  <div class="verticals reveal">
+    <div class="vert"><div class="lyr">Commercial platform</div><h3>UNFILTERED <span>Mindsets</span></h3><p>Keynotes, workshops and thought leadership. <em>Mindsets creates ideas.</em></p></div>
+    <div class="vert"><div class="lyr">Commercial platform</div><h3>UNFILTERED <span>Academy</span></h3><p>Courses, programmes, executive learning and cohorts. <em>Academy builds capability.</em></p></div>
+  </div>
+
+  <div class="sec-num reveal" style="margin:44px 0 18px">IP &amp; ecosystem platforms — IP, audience, experimentation, optionality</div>
+  <div class="verticals reveal">
+    <div class="vert"><div class="lyr">IP platform</div><h3>UNFILTERED <span>Signals</span></h3><p>Publishing, intelligence and audience.</p></div>
+    <div class="vert"><div class="lyr">IP platform</div><h3>UNFILTERED <span>Labs</span></h3><p>Research, experiments and prototypes.</p></div>
+    <div class="vert"><div class="lyr">IP platform</div><h3>UNFILTERED <span>Ventures</span></h3><p>Business creation, investment and participation.</p></div>
+    <div class="vert"><div class="lyr">Rule</div><h3>One operating system</h3><p>Every vertical and platform shares the same system. Only the expertise changes. Every expression must feel unmistakably UNFILTERED.</p></div>
+  </div>
+
+  <div class="naming-block reveal" style="margin-top:32px">
+    <div class="naming-title">Routing rule — where everything goes</div>
+    <div class="naming-rule">Keynote → <strong>Mindsets</strong></div>
+    <div class="naming-rule">Method or intervention → <strong>Core Offer</strong></div>
+    <div class="naming-rule">Structured programme → <strong>Academy</strong></div>
+    <div class="naming-rule">Sector package → <strong>Vertical</strong></div>
+    <div class="naming-rule">Worked example: the keynote <em>Human Intelligence</em> → Mindsets. The 2-hour <em>Generations Unfiltered</em> workshop → Mindsets. The 6-week <em>Leading Multigenerational Teams</em> programme → Academy. The Human Intelligence intervention inside a company → THINK core offer.</div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Brand pillars — Think. Build. Scale.</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="big">Think</div>
+        <ul><li>Direction</li><li>Leadership</li><li>Strategy</li><li>Decision making</li></ul>
+        <p>Thinking establishes direction.</p>
+      </div>
+      <div class="pillar">
+        <div class="big">Build</div>
+        <ul><li>Capability</li><li>AI systems</li><li>Experience systems</li><li>Execution</li></ul>
+        <p>Building converts direction into capability.</p>
+      </div>
+      <div class="pillar">
+        <div class="big">Scale</div>
+        <ul><li>Performance</li><li>Governance</li><li>Direction of delivery</li><li>Capability transfer</li></ul>
+        <p>Scaling governs, improves and embeds what was built. Hospitality is a <em>vertical</em>, not a pillar.</p>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 02 LOGO -->
-<section class="section" id="logo">
-  <div class="reveal">
-    <div class="section-label">Logo System</div>
-    <div class="section-number">02 — MARK, WORDMARK, AND USAGE HIERARCHY</div>
-    <h2 class="section-title">THE <span>BRAIN</span><br>IS THE BRAND.</h2>
-    <p class="section-subtitle">Half organic. Half circuit. 100% unfiltered.</p>
+<!-- ================= 06 VALUES ================= -->
+<section class="section" id="values">
+  <div class="sec-head reveal">
+    <div class="sec-num">06 — Values</div>
+    <h2 class="sec-title">Eight commitments <span class="quiet">that survive contact with the work.</span></h2>
   </div>
-
-  <div class="logo-grid reveal">
-    <div class="logo-card">
-      <div class="logo-card-num">01 — PRIMARY</div>
-      <svg width="40" height="40" viewBox="0 0 120 120" fill="none" style="filter:drop-shadow(0 0 8px rgba(57,255,20,0.6))">
-        <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" fill="#39FF14" opacity="0.15"/>
-        <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" stroke="#39FF14" stroke-width="2" fill="none"/>
-        <line x1="60" y1="10" x2="60" y2="100" stroke="#39FF14" stroke-width="1.5" opacity="0.8"/>
-      </svg>
-      <div class="logo-wordmark">UNFILTERED<br><span class="g">MINDSETS</span></div>
-      <div class="logo-card-desc">All digital & print. Default.<br>Black bg + green brain + wordmark.</div>
-    </div>
-    <div class="logo-card">
-      <div class="logo-card-num">02 — SECONDARY MARK</div>
-      <div class="bdr-mark">BUILD.<br>DISRUPT.<br>REPEAT.</div>
-      <div class="logo-card-desc">BDR sub-brand / community content.<br>Circuit Blue only.</div>
-    </div>
-    <div class="logo-card light-bg">
-      <div class="logo-card-num">03 — REVERSED</div>
-      <svg width="40" height="40" viewBox="0 0 120 120" fill="none">
-        <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" stroke="#2DC110" stroke-width="2" fill="none"/>
-        <line x1="60" y1="10" x2="60" y2="100" stroke="#2DC110" stroke-width="1.5" opacity="0.8"/>
-      </svg>
-      <div class="logo-wordmark dark">UNFILTERED<br><span class="g">MINDSETS</span></div>
-      <div class="logo-card-desc" style="color:#555">White bg only. Print collateral,<br>light-background co-branding.</div>
-    </div>
-  </div>
-
-  <div class="logo-rules reveal">
-    <div class="rule-block do">
-      <div class="rule-title">✓ DO</div>
-      <div class="rule-item">Use brain as primary icon on all hero contexts</div>
-      <div class="rule-item">Maintain green neon on dark backgrounds as default</div>
-      <div class="rule-item">Keep the dividing line between brain halves</div>
-      <div class="rule-item">Allow space equal to brain icon height around logo</div>
-      <div class="rule-item">Use tagline beneath wordmark on primary applications</div>
-    </div>
-    <div class="rule-block dont">
-      <div class="rule-title">✗ DON'T</div>
-      <div class="rule-item">Use blue chevron mark as the primary logo</div>
-      <div class="rule-item">Apply gradients, shadows, or outlines to the brain</div>
-      <div class="rule-item">Use logo on busy backgrounds without dark overlay</div>
-      <div class="rule-item">Stretch, rotate, or alter proportions</div>
-      <div class="rule-item">Mix green-glow and flat black versions in same piece</div>
-    </div>
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>Clarity</h3><p>We reduce before we add. We simplify without becoming simplistic. We make complexity understandable.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>Precision</h3><p>We care about the exact question, the exact word and the exact decision.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>Curiosity</h3><p>We challenge inherited assumptions. We ask why before asking how.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>Systems thinking</h3><p>We look for relationships, dependencies and unintended consequences rather than isolated symptoms.</p></div></div>
+    <div class="stack-item"><div class="idx">05</div><div><h3>Long-term vision</h3><p>We optimise for enduring value, not temporary attention.</p></div></div>
+    <div class="stack-item"><div class="idx">06</div><div><h3>Craft</h3><p>Execution matters. Details communicate standards.</p></div></div>
+    <div class="stack-item"><div class="idx">07</div><div><h3>Human intelligence</h3><p>Context, empathy, taste and responsibility remain central to good decisions.</p></div></div>
+    <div class="stack-item"><div class="idx">08</div><div><h3>AI-native execution</h3><p>We design with AI as an embedded capability, not a cosmetic layer.</p></div></div>
   </div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 03 COLORS -->
-<section class="section" id="colors">
-  <div class="reveal">
-    <div class="section-label">Color System</div>
-    <div class="section-number">03 — THE PALETTE OF RADICAL TRUTH</div>
-    <h2 class="section-title">THE SIGNAL<br>IS <span>GREEN.</span></h2>
-    <p class="section-subtitle">80% Black · 15% White · 5% Green.</p>
+<!-- ================= 07 PRINCIPLES ================= -->
+<section class="section" id="principles">
+  <div class="sec-head reveal">
+    <div class="sec-num">07 — Operating Principles</div>
+    <h2 class="sec-title">Twenty rules <span class="quiet">for making things.</span></h2>
+    <p class="sec-standfirst">These apply to strategy, design, writing, product and operations equally. They are the working method, not a poster.</p>
   </div>
-
-  <div class="color-sub-label reveal">PRIMARY PALETTE — CORE IDENTITY</div>
-  <div class="color-row reveal">
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#080808;border-bottom:1px solid #222;"></div>
-      <div class="swatch-info"><span class="swatch-name">VOID BLACK</span><span class="swatch-hex">#080808 · Primary background</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#39FF14;box-shadow:0 0 20px rgba(57,255,20,0.4) inset;"></div>
-      <div class="swatch-info"><span class="swatch-name" style="color:var(--green)">SIGNAL GREEN</span><span class="swatch-hex">#39FF14 · Brand accent / hero</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#FFFFFF;"></div>
-      <div class="swatch-info"><span class="swatch-name">TRUTH WHITE</span><span class="swatch-hex">#FFFFFF · Primary text</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#141414;border-bottom:1px solid #222;"></div>
-      <div class="swatch-info"><span class="swatch-name">SURFACE</span><span class="swatch-hex">#141414 · Card / panel bg</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#888888;"></div>
-      <div class="swatch-info"><span class="swatch-name">NOISE GREY</span><span class="swatch-hex">#888888 · Secondary text</span></div>
-    </div>
-  </div>
-
-  <div class="color-sub-label reveal">SECONDARY PALETTE — SUPPORTING CONTEXTS</div>
-  <div class="color-secondary-row reveal">
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:linear-gradient(135deg,#E8F4FF,#1A9DE0);"></div>
-      <div class="swatch-info"><span class="swatch-name">CIRCUIT BLUE</span><span class="swatch-hex">#E8F4FF → #1A9DE0 · BDR mark</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#7EC8F0;"></div>
-      <div class="swatch-info"><span class="swatch-name">SCAN BLUE</span><span class="swatch-hex">#7EC8F0 · Glitch / scan lines</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#FF1744;"></div>
-      <div class="swatch-info"><span class="swatch-name">ALERT RED</span><span class="swatch-hex">#FF1744 · Ghost Ship / red only</span></div>
-    </div>
-    <div class="color-swatch">
-      <div class="swatch-box" style="background:#2DC110;"></div>
-      <div class="swatch-info"><span class="swatch-name">DEEP GREEN</span><span class="swatch-hex">#2DC110 · Green on backgrounds</span></div>
-    </div>
-  </div>
-
-  <div class="color-forbidden-label reveal">FORBIDDEN — NEVER USE IN UNFILTERED BRAND CONTEXTS</div>
-  <div class="color-forbidden reveal">
-    <div class="color-swatch forbidden-swatch">
-      <div class="swatch-box" style="background:#d4c5a9;"></div>
-      <div class="swatch-info"><span class="swatch-name">BEIGE / GREY</span><span class="swatch-hex">Any warm neutrals · Too corporate</span></div>
-    </div>
-    <div class="color-swatch forbidden-swatch">
-      <div class="swatch-box" style="background:#ffb3d1;"></div>
-      <div class="swatch-info"><span class="swatch-name">PASTELS</span><span class="swatch-hex">Any pastel · Contradicts brand</span></div>
-    </div>
-    <div class="color-swatch forbidden-swatch">
-      <div class="swatch-box" style="background:#FF8C00;"></div>
-      <div class="swatch-info"><span class="swatch-name">ORANGE / AMBER</span><span class="swatch-hex">#FF8C00 etc. · Parody only</span></div>
-    </div>
-    <div class="color-swatch forbidden-swatch">
-      <div class="swatch-box" style="background:#7B2FBE;"></div>
-      <div class="swatch-info"><span class="swatch-name">PURPLE / VIOLET</span><span class="swatch-hex">Any purple · Breaks identity</span></div>
-    </div>
-  </div>
-
-  <div class="color-ratio reveal">
-    <span class="ratio-label">COLOR RATIO RULE</span>
-    <div class="ratio-bar">
-      <div style="width:80%;background:#141414;border-right:1px solid #333;"></div>
-      <div style="width:15%;background:#fff;border-right:1px solid #39FF14;"></div>
-      <div style="width:5%;background:#39FF14;box-shadow:0 0 8px rgba(57,255,20,0.6);"></div>
-    </div>
-    <span class="ratio-label">80% BLACK · 15% WHITE · 5% GREEN</span>
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>Remove noise</h3><p>If something does not improve understanding, remove it.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>Amplify signal</h3><p>Make what matters impossible to miss.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>Clarity before complexity</h3><p>Complexity may be real. Confusion is optional.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>Design less. Mean more.</h3><p>Reduction is not minimalism for its own sake. It is discipline.</p></div></div>
+    <div class="stack-item"><div class="idx">05</div><div><h3>Every word must earn its place</h3><p>Language is part of the system. Delete what adds no meaning.</p></div></div>
+    <div class="stack-item"><div class="idx">06</div><div><h3>Every element must have a function</h3><p>Decoration without purpose is noise.</p></div></div>
+    <div class="stack-item"><div class="idx">07</div><div><h3>Systems over campaigns</h3><p>Build repeatable capability before temporary activity.</p></div></div>
+    <div class="stack-item"><div class="idx">08</div><div><h3>Questions before answers</h3><p>The quality of the answer depends on the quality of the problem.</p></div></div>
+    <div class="stack-item"><div class="idx">09</div><div><h3>Context before technology</h3><p>Do not choose the tool before understanding the system.</p></div></div>
+    <div class="stack-item"><div class="idx">10</div><div><h3>Think before automating</h3><p>Automation scales whatever already exists, including confusion.</p></div></div>
+    <div class="stack-item"><div class="idx">11</div><div><h3>AI accelerates. Humans decide.</h3><p>Speed does not remove responsibility.</p></div></div>
+    <div class="stack-item"><div class="idx">12</div><div><h3>Technology scales. Judgment differentiates.</h3><p>Access to tools is not advantage. Better choices are.</p></div></div>
+    <div class="stack-item"><div class="idx">13</div><div><h3>Silence creates authority</h3><p>Not every space needs filling. Not every moment needs commentary.</p></div></div>
+    <div class="stack-item"><div class="idx">14</div><div><h3>Make decisions visible</h3><p>Good organisations make priorities, ownership and trade-offs explicit.</p></div></div>
+    <div class="stack-item"><div class="idx">15</div><div><h3>Build for reuse</h3><p>The best work becomes infrastructure.</p></div></div>
+    <div class="stack-item"><div class="idx">16</div><div><h3>Reduce before adding</h3><p>Before introducing another process, tool or layer, ask what can disappear.</p></div></div>
+    <div class="stack-item"><div class="idx">17</div><div><h3>Signal before scale</h3><p>Scaling the wrong thing only increases the cost of correction.</p></div></div>
+    <div class="stack-item"><div class="idx">18</div><div><h3>Do not automate confusion</h3><p>Fix the logic before increasing the speed.</p></div></div>
+    <div class="stack-item"><div class="idx">19</div><div><h3>Craft still matters</h3><p>AI changes production. It does not eliminate standards.</p></div></div>
+    <div class="stack-item"><div class="idx">20</div><div><h3>Clarity wins</h3><p>When everything else is equal, the organisation that sees the situation more clearly has the advantage.</p></div></div>
   </div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 04 TYPOGRAPHY -->
-<section class="section" id="typography">
-  <div class="reveal">
-    <div class="section-label">Typography</div>
-    <div class="section-number">04 — THREE-FONT SYSTEM: DISPLAY, BODY, CODE</div>
-    <h2 class="section-title">THE WORD<br>IS THE <span>WEAPON.</span></h2>
-    <p class="section-subtitle">Bebas Neue · Space Grotesk · Space Mono</p>
+<!-- ================= 08 MANIFESTO ================= -->
+<section class="section" id="manifesto">
+  <div class="sec-head reveal">
+    <div class="sec-num">08 — Manifesto</div>
+    <h2 class="sec-title">The world does not need more content. <span class="quiet">It needs better judgment.</span></h2>
   </div>
-
-  <div class="type-block reveal">
-    <div class="type-hierarchy-label">H1 — HERO STATEMENT · DISPLAY FONT</div>
-    <div class="type-specimen">
-      <div class="h1-specimen">THE TRUTH, UNFILTERED.</div>
-    </div>
-    <div class="type-meta">
-      <div class="type-meta-item"><label>Font</label><span>Bebas Neue</span></div>
-      <div class="type-meta-item"><label>Size</label><span>48–96px</span></div>
-      <div class="type-meta-item"><label>Case</label><span>ALL CAPS always</span></div>
-      <div class="type-meta-item"><label>Tracking</label><span>3–6px letter-spacing</span></div>
-      <div class="type-meta-item"><label>Line Height</label><span>0.95–1.05</span></div>
-      <div class="type-meta-item"><label>Use</label><span>Headlines, provocations, poster text, manifesto posts</span></div>
-    </div>
+  <div class="prose reveal">
+    <p>Every day we create more dashboards. More reports. More meetings. More notifications. More opinions. More AI. But very little clarity.</p>
+    <p class="lead">UNFILTERED exists because the future will not belong to the organisations with the most information. It will belong to those capable of making better decisions.</p>
+    <p>We do not build more noise. <strong>We build clarity.</strong><br>
+       We do not optimise marketing. <strong>We optimise thinking.</strong><br>
+       We do not chase trends. <strong>We build systems.</strong></p>
   </div>
-
-  <div class="type-block reveal">
-    <div class="type-hierarchy-label">H2 — SECTION TITLE</div>
-    <div class="type-specimen">
-      <div class="h2-specimen">THE <span>FERRARI</span> SYNDROME.</div>
-    </div>
-    <div class="type-meta">
-      <div class="type-meta-item"><label>Font</label><span>Bebas Neue</span></div>
-      <div class="type-meta-item"><label>Size</label><span>24–40px</span></div>
-      <div class="type-meta-item"><label>Case</label><span>ALL CAPS · Key word in green</span></div>
-    </div>
-  </div>
-
-  <div class="type-block reveal">
-    <div class="type-hierarchy-label">LEAD — BODY FONT · SUPPORTING STATEMENT</div>
-    <div class="type-specimen">
-      <div class="lead-specimen">You have high-performance talent trying to operate on outdated bureaucracy. That's not a talent problem. That's a systems problem. Fix the road, not the car.</div>
-    </div>
-    <div class="type-meta">
-      <div class="type-meta-item"><label>Font</label><span>Space Grotesk</span></div>
-      <div class="type-meta-item"><label>Weight</label><span>300–500 body / 600–700 callouts</span></div>
-      <div class="type-meta-item"><label>Size</label><span>14–18px body · 20–28px callout</span></div>
-      <div class="type-meta-item"><label>Line Height</label><span>1.6–1.8</span></div>
-      <div class="type-meta-item"><label>Tracking</label><span>Normal to 0.5px</span></div>
-      <div class="type-meta-item"><label>Use</label><span>Long-form, website, newsletter, keynote notes</span></div>
-    </div>
-  </div>
-
-  <div class="type-block reveal">
-    <div class="type-hierarchy-label">LABEL / META — MONO FONT</div>
-    <div class="type-specimen">
-      <div class="label-specimen">#UNFILTEREDMINDSETS · 01 — CONTEXT · FOUNDER & RESIDENT CULTURAL HACKER</div>
-    </div>
-    <div class="type-meta">
-      <div class="type-meta-item"><label>Font</label><span>Space Mono</span></div>
-      <div class="type-meta-item"><label>Weight</label><span>400 or 700 only</span></div>
-      <div class="type-meta-item"><label>Size</label><span>9–14px</span></div>
-      <div class="type-meta-item"><label>Tracking</label><span>2–4px letter-spacing</span></div>
-      <div class="type-meta-item"><label>Color</label><span>Green for labels · Grey for metadata</span></div>
-      <div class="type-meta-item"><label>Use</label><span>Labels, tags, data cards, stat blocks, terminal contexts</span></div>
-    </div>
-  </div>
+  <div class="punch reveal">Does this reduce noise, or create more noise? <b>If it creates noise, it does not belong in UNFILTERED.</b></div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 05 EFFECTS -->
-<section class="section" id="effects">
-  <div class="reveal">
-    <div class="section-label">Visual Effects</div>
-    <div class="section-number">05 — GLITCH, NEON, SCAN — THE LANGUAGE OF DISRUPTION</div>
-    <h2 class="section-title">EFFECTS ARE<br><span>EDITORIAL,</span><br>NOT DECORATIVE.</h2>
-    <p class="section-subtitle">One effect per composition maximum.</p>
-  </div>
-
-  <div class="effects-grid reveal">
-    <div class="effect-card">
-      <div class="effect-label">Glitch Effect</div>
-      <div class="effect-demo">
-        <div class="glitch-text">UNFILTERED</div>
-      </div>
-      <div class="effect-desc">Disruption moments, "breaking the system" concepts, intro animations. RGB split on key words. Max 2–3px offset. Never on logos.</div>
-    </div>
-    <div class="effect-card">
-      <div class="effect-label">Neon Glow</div>
-      <div class="effect-demo">
-        <div class="neon-demo">TRUTH.</div>
-      </div>
-      <div class="effect-desc">Logo/brain mark, hero statements, key words that need to "pulse." Earned through rarity — never overuse.</div>
-    </div>
-    <div class="effect-card">
-      <div class="effect-label">Scan Lines</div>
-      <div class="effect-demo">
-        <div class="scanlines-demo"></div>
-      </div>
-      <div class="effect-desc">Video frames, presentation backgrounds, "surveillance" metaphors. Exclusively in Scan Blue. Creates depth and tension.</div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider"/>
-
-<!-- 06 VOICE -->
+<!-- ================= 09 VOICE ================= -->
 <section class="section" id="voice">
-  <div class="reveal">
-    <div class="section-label">Brand Voice</div>
-    <div class="section-number">06 — HOW UNFILTERED MINDSETS SPEAKS</div>
-    <h2 class="section-title">DIRECT.<br><span>PRECISE.</span><br>GENEROUS.</h2>
-    <p class="section-subtitle">State the thing. Let it land. Trust the reader.</p>
+  <div class="sec-head reveal">
+    <div class="sec-num">09 — Voice &amp; Writing</div>
+    <h2 class="sec-title">Provocative, <span class="quiet">never performative.</span></h2>
+    <p class="sec-standfirst">Short. Intelligent. Confident. Human. Precise. Never hype, never exaggerated, never corporate, never guru-like, never artificially urgent. Clarity, not volume — but never bland.</p>
   </div>
 
-  <div class="voice-grid reveal">
-    <div class="voice-card good">
-      <div class="voice-tag">✓ UNFILTERED — THIS IS THE VOICE</div>
-      <div class="voice-quote">"Your strategy deck is 80 slides. Nobody read it. Nobody will. If it doesn't fit on a napkin, it's noise."</div>
+  <div class="naming-block reveal" style="margin-bottom:44px">
+    <div class="naming-title">The two rules that keep the voice alive</div>
+    <div class="naming-rule"><strong>Provocative, never performative.</strong> We do not raise our voice. We provoke through precision.</div>
+    <div class="naming-rule"><strong>Challenge assumptions without manufacturing outrage.</strong> Tension comes from the accuracy of the observation, not from the volume of the delivery.</div>
+    <div class="naming-rule">The risk this system runs is not sounding aggressive. It is sounding like an elegant minimalist consultancy. <strong>Intellectual tension is part of the brand</strong> — losing it is a failure, not a maturation.</div>
+  </div>
+
+  <div class="reveal" style="margin-bottom:44px">
+    <div class="sec-num" style="margin-bottom:22px">The calibration — same observation, two registers</div>
+    <div class="vs-row" style="border-top:1px solid var(--line)">
+      <div class="vs-cell weak"><div class="tag">Performative — retired register</div><p>Your strategy deck is 80 slides. Nobody read it. Nobody will.</p></div>
+      <div class="vs-cell good"><div class="tag">Provocative — the voice</div><p>If the strategy needs 80 slides to become clear, it probably isn't clear yet.</p></div>
     </div>
-    <div class="voice-card good">
-      <div class="voice-tag">✓ REBEL SAGE — THIS IS THE BALANCE</div>
-      <div class="voice-quote">"The ghost ship isn't sinking. That's the problem. It's drifting. And everyone on board is calling it 'stable.'"</div>
+    <p style="font-size:14px;line-height:1.8;color:var(--ink-2);max-width:62ch;margin-top:22px">The difference is not politeness. The first performs contempt at the reader and closes the conversation. The second makes the same claim, holds the same edge, and leaves the reader somewhere to go. <strong style="color:var(--white);font-weight:500">Both are unfiltered. Only one is useful.</strong></p>
+  </div>
+
+  <div class="vs reveal">
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>Unlock the power of AI to transform your organisation.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>AI is already changing your organisation. The question is whether you are designing for it.</p></div>
     </div>
-    <div class="voice-card bad" style="grid-column:1/-1;">
-      <div class="voice-tag">✗ CORPORATE SPEAK — DELETE THIS</div>
-      <div class="voice-quote">"We leverage cutting-edge methodologies to facilitate organizational transformation and drive stakeholder value through a holistic approach to change management."</div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>We deliver innovative, cutting-edge solutions for future-ready businesses.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>We remove complexity, design better systems and make decisions easier to act on.</p></div>
     </div>
-    <div class="voice-card" style="border-left:3px solid var(--red);background:rgba(255,23,68,0.05);">
-      <div class="voice-tag" style="color:var(--red)">✗ TOO AGGRESSIVE — AVOID</div>
-      <div class="voice-quote">"Your company is a disaster. You're doing everything wrong. Wake up."</div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>Our revolutionary methodology empowers teams to unlock their full potential.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>Good systems make good work easier.</p></div>
     </div>
-    <div class="voice-card" style="border-left:3px solid var(--green);background:rgba(57,255,20,0.03);">
-      <div class="voice-tag" style="color:var(--green)">✓ THE RIGHT BALANCE</div>
-      <div class="voice-quote">Provocative, yes — but in service of the reader's growth. The truth is a gift, not a weapon.</div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>Leverage AI to supercharge productivity.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>Do not automate the work until you understand the work.</p></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>In today's fast-changing world, companies must transform or be left behind.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>Change is constant. Direction still matters.</p></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>We help brands stand out in a crowded marketplace.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>Being louder is not the same as being clearer.</p></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>Data-driven insights enable smarter decision-making.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>Data matters when it changes the decision.</p></div>
+    </div>
+    <div class="vs-row">
+      <div class="vs-cell weak"><div class="tag">Weak</div><p>The future is AI-powered.</p></div>
+      <div class="vs-cell good"><div class="tag">UNFILTERED</div><p>The future will not be defined by who has AI. It will be defined by who uses judgment well.</p></div>
     </div>
   </div>
 
-  <div class="tone-grid reveal">
-    <div class="tone-card">
-      <div class="tone-num">TONE 01</div>
-      <div class="tone-title">DIRECT</div>
-      <div class="tone-body">No preamble. No softening. State the thing. Let it land. Trust the reader to handle truth.</div>
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Writing principles</div>
+    <div class="never">
+      <span>Start with the point</span>
+      <span>Use verbs</span>
+      <span>Delete unnecessary adjectives</span>
+      <span>Do not explain twice</span>
+      <span>No jargon to hide weak thinking</span>
+      <span>Short sentences intentionally, not mechanically</span>
+      <span>Never manufacture urgency</span>
+      <span>Concrete over abstract</span>
+      <span>Precision creates authority</span>
     </div>
-    <div class="tone-card">
-      <div class="tone-num">TONE 02</div>
-      <div class="tone-title">PRECISE</div>
-      <div class="tone-body">Every word earns its place. No filler words ("very," "quite," "perhaps"). Name things exactly.</div>
+    <div class="prose" style="margin-top:28px">
+      <p><strong>The final test:</strong> if a sentence could appear on any agency website, rewrite it or delete it.</p>
     </div>
-    <div class="tone-card">
-      <div class="tone-num">TONE 03</div>
-      <div class="tone-title">GENEROUS</div>
-      <div class="tone-body">The truth is a gift. Provocative, yes — but in service of the reader's growth, not ego.</div>
-    </div>
+    <div class="punch">We do not raise our voice. <b>We provoke through precision.</b></div>
+  </div>
+</section>
+
+<!-- ================= 10 VISUAL ================= -->
+<section class="section" id="visual">
+  <div class="sec-head reveal">
+    <div class="sec-num">10 — Visual System</div>
+    <h2 class="sec-title">Editorial. Minimal. Architectural. <span class="quiet">Timeless. Confident. Quiet.</span></h2>
+    <p class="sec-standfirst">Minimal does not mean empty. It means nothing unnecessary remains. Structure should be visible; confidence comes from restraint, not decoration.</p>
   </div>
 
-  <div class="word-lists reveal">
-    <div class="word-list use">
-      <div class="word-list-title">USE THESE WORDS</div>
-      <div class="words">
-        <span class="word-tag">radical</span><span class="word-tag">execute</span><span class="word-tag">truth</span><span class="word-tag">unfiltered</span><span class="word-tag">disrupt</span><span class="word-tag">clarity</span><span class="word-tag">build</span><span class="word-tag">reality</span><span class="word-tag">kill the clock</span><span class="word-tag">agile</span><span class="word-tag">signal</span><span class="word-tag">noise</span>
+  <div class="cols-3 reveal">
+    <div class="cell"><div class="k">Design principle</div><h3>Remove noise</h3><p>Reduce competing elements.</p></div>
+    <div class="cell"><div class="k">Design principle</div><h3>Amplify signal</h3><p>Use contrast and hierarchy to reveal what matters.</p></div>
+    <div class="cell"><div class="k">Design principle</div><h3>Design less</h3><p>Do not solve weak thinking with more design.</p></div>
+    <div class="cell"><div class="k">Design principle</div><h3>Mean more</h3><p>Give visual space to strong ideas.</p></div>
+    <div class="cell"><div class="k">Design principle</div><h3>Silence creates authority</h3><p>Empty space is active.</p></div>
+    <div class="cell"><div class="k">Design principle</div><h3>Clarity wins</h3><p>If the viewer does not know where to look, the design has failed.</p></div>
+  </div>
+
+  <!-- COLOUR -->
+  <div class="reveal" style="margin-top:72px">
+    <div class="sec-num" style="margin-bottom:22px">Colour — black, white, Signal Green</div>
+    <div class="swatches">
+      <div class="sw">
+        <div class="chip" style="background:#080808"></div>
+        <div class="meta"><div class="nm">Black</div><div class="hex">#080808</div><p>The ground. Black first, everywhere. It is not emptiness — it is the space that lets a single idea carry.</p></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#FFFFFF"></div>
+        <div class="meta"><div class="nm">White</div><div class="hex">#FFFFFF</div><p>Type and structure. Black and white create the UNFILTERED world; everything else is functional.</p></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#39FF14"></div>
+        <div class="meta"><div class="nm">Signal Green</div><div class="hex">#39FF14</div><p>Interaction, focus, status, cursor, activation, system state. Never simply "the brand colour".</p></div>
       </div>
     </div>
-    <div class="word-list never">
-      <div class="word-list-title">NEVER USE THESE WORDS</div>
-      <div class="words">
-        <span class="word-tag">leverage</span><span class="word-tag">synergy</span><span class="word-tag">holistic</span><span class="word-tag">ecosystem</span><span class="word-tag">stakeholder</span><span class="word-tag">best practices</span><span class="word-tag">paradigm shift</span><span class="word-tag">scalable solution</span><span class="word-tag">thought leader</span>
-      </div>
+    <dl class="spec">
+      <div class="spec-row"><dt>The rule</dt><dd>Green is <strong>the signal inside the system</strong>. Use it sparingly. Green should mean something whenever it appears.</dd></div>
+      <div class="spec-row"><dt>Never</dt><dd>Never flood large surfaces with green without a functional reason. Green as decoration is a system failure, not a style choice.</dd></div>
+      <div class="spec-row"><dt>Typical carriers</dt><dd>Section labels · status and metadata · the cursor and <code>READY_</code> · active navigation · a single rule or marker that directs the eye.</dd></div>
+      <div class="spec-row"><dt>Closed palette</dt><dd>Three values, plus black on white where the ground inverts. <strong>Nothing else exists in the core system</strong> — no secondary palette, no support colours, no per-vertical accent.</dd></div>
+    </dl>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="reveal" style="margin-top:72px">
+    <div class="sec-num" style="margin-bottom:22px">Typography — three voices</div>
+
+    <div class="type-spec">
+      <div class="role">Space Grotesk — primary voice · display &amp; wordmark</div>
+      <div class="sp-display">The world has enough noise.</div>
+      <p class="note">Direct, contemporary, editorial. Uppercase for display, tight negative tracking at large sizes. Weight 500 for headlines, 600 for the wordmark.</p>
+    </div>
+
+    <div class="type-spec">
+      <div class="role">IBM Plex Sans — secondary system voice · body</div>
+      <div class="sp-body">Strategy becomes less about producing documents and more about designing decisions. Less about annual planning and more about continuous sensemaking. The future of strategy is not more slides — it is better decisions, embedded into the way an organisation operates.</div>
+      <p class="note">Longer reading, supporting information, structured content. Weight 300 for body, 500 for emphasis. Line height 1.7–1.85.</p>
+    </div>
+
+    <div class="type-spec">
+      <div class="role">IBM Plex Mono — technical voice · labels, status, metadata</div>
+      <div class="sp-mono">01 — FOUNDATION · STATUS: IN DEVELOPMENT · READY_</div>
+      <p class="note">Status, system language, labels, metadata, code-like interaction and <code>READY_</code>. Uppercase, letter-spacing 0.14–0.24em, sizes 9–12px.</p>
+    </div>
+
+    <dl class="spec" style="margin-top:36px">
+      <div class="spec-row"><dt>Hierarchy</dt><dd>Typography should create hierarchy before decoration.</dd></div>
+      <div class="spec-row"><dt>Wordmark</dt><dd>The future wordmark may become custom — but the system must not depend on novelty to work.</dd></div>
+      <div class="spec-row"><dt>Closed system</dt><dd>These three faces are the whole typographic system. <strong>No display face is added for effect.</strong> Assets still set in an earlier face are regenerated as they come up for renewal — the system is not held back for visual compatibility with an identity being replaced.</dd></div>
+    </dl>
+  </div>
+
+  <!-- PHOTOGRAPHY / MOTION / COMPOSITION -->
+  <div class="cols-3 reveal" style="margin-top:72px">
+    <div class="cell">
+      <div class="k">Photography</div>
+      <h3>Observed, not staged</h3>
+      <p>Real people, real environments, real conversations. Natural light. Architecture, texture, human imperfection. Portraits carry presence without performance. Meetings appear only when they are real.</p>
+      <p style="margin-top:12px;color:var(--ink-3)">Avoid stock, fake collaboration, startup clichés, generic executives, artificial futurism and technology theatre.</p>
+    </div>
+    <div class="cell">
+      <div class="k">Motion</div>
+      <h3>Slow. Calm. Intentional.</h3>
+      <p>Motion reveals information. It does not decorate it. The cursor is a recurring system element; <code>READY_</code> represents state, anticipation and activation. Transitions feel controlled rather than cinematic.</p>
+      <p style="margin-top:12px;color:var(--ink-3)">Silence is part of the design. Not everything should move.</p>
+      <p style="margin-top:14px"><strong style="color:var(--white);font-weight:500">Analog texture can tell a story. It cannot become decoration.</strong> Interference, analogue television and signal degradation stay available to film when the concept earns them — narrative devices, never identity.</p>
+    </div>
+    <div class="cell">
+      <div class="k">Composition</div>
+      <h3>Space is active</h3>
+      <p>White space and black space are active elements. Large typography when the idea deserves it. Single-message pages create rhythm and authority; dense pages are acceptable when information genuinely requires density.</p>
+      <p style="margin-top:12px;color:var(--ink-3)">Hierarchy obvious. Alignment disciplined. Grids guide without becoming visible decoration.</p>
     </div>
   </div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 07 FORMATS -->
-<section class="section" id="formats">
-  <div class="reveal">
-    <div class="section-label">Content Formats</div>
-    <div class="section-number">07 — FOUR TEMPLATES FOR ALL SOCIAL AND DIGITAL CONTENT</div>
-    <h2 class="section-title">ONE IDEA.<br><span>ONE FORMAT.</span><br>NO NOISE.</h2>
-    <p class="section-subtitle">Instagram Grid Strategy · Alternating format system</p>
+<!-- ================= 11 MARK ================= -->
+<section class="section" id="mark">
+  <div class="sec-head reveal">
+    <div class="sec-num">11 — The Mark</div>
+    <h2 class="sec-title">One letter. <span class="quiet">One circle.</span></h2>
+    <p class="sec-standfirst">A lowercase <em>i</em> inside a circle. The logo confirms the identity — it should not have to create it.</p>
   </div>
 
-  <div class="formats-grid reveal">
-    <!-- FORMAT 01 -->
-    <div class="format-card">
-      <div class="format-01">
-        <div style="font-family:'Space Mono',monospace;font-size:8px;color:var(--green);letter-spacing:2px;margin-bottom:16px;">01 — MANIFESTO</div>
-        <div class="format-01-text">KILL THE<br><span>CLOCK.</span></div>
-        <div class="format-01-hash">#UNFILTEREDMINDSETS</div>
+  <div class="mark-lab reveal">
+    <div class="mark-frame"><svg><use href="#mk"/></svg></div>
+    <div>
+      <div class="mark-sizes">
+        <div class="mark-size"><div class="box" style="width:96px;height:96px"><svg><use href="#mk"/></svg></div><div class="cap">1080 square</div></div>
+        <div class="mark-size"><div class="box circ" style="width:72px;height:72px"><svg><use href="#mk"/></svg></div><div class="cap">Circular crop</div></div>
+        <div class="mark-size"><div class="box circ" style="width:44px;height:44px"><svg><use href="#mk"/></svg></div><div class="cap">Feed</div></div>
+        <div class="mark-size"><div class="box" style="width:24px;height:24px"><svg><use href="#mk"/></svg></div><div class="cap">Favicon 24px</div></div>
       </div>
-    </div>
-    <!-- FORMAT 02 -->
-    <div class="format-card">
-      <div class="format-02">
-        <div class="format-02-label">02 — CONCEPT CARD · THE GHOST SHIP</div>
-        <div class="format-02-title">YOUR REPORTS<br>SAY GREEN.<br>REALITY SAYS RED.</div>
-        <div class="format-02-body">Nobody told the CEO. Your dashboards are clean. The company is drifting. That's the problem.</div>
-        <div class="format-02-url">unfiltered-mindsets.com</div>
-      </div>
-    </div>
-    <!-- FORMAT 03 -->
-    <div class="format-card">
-      <div class="format-03">
-        <div class="format-03-label">03 — COMPARISON</div>
-        <div class="format-03-row">
-          <div class="format-03-old" style="font-family:'Space Mono',monospace;font-size:8px;color:var(--red);">OLD ×</div>
-          <div class="format-03-new" style="font-family:'Space Mono',monospace;font-size:8px;">NEW ✓</div>
-        </div>
-        <div class="format-03-row"><div class="format-03-old">Documentation</div><div class="format-03-new">Individuals</div></div>
-        <div class="format-03-row"><div class="format-03-old">Contract Nego.</div><div class="format-03-new">Collaboration</div></div>
-        <div class="format-03-row"><div class="format-03-old">Following Plan</div><div class="format-03-new">Responding</div></div>
-      </div>
-    </div>
-    <!-- FORMAT 04 -->
-    <div class="format-card">
-      <div class="format-04">
-        <div style="display:flex;gap:10px;margin-bottom:12px;">
-          <div class="format-04-bar"></div>
-          <div class="format-04-quote">"They aren't lazy. They are optimized. Loyalty is no longer bought with tenure — it's earned through impact."</div>
-        </div>
-        <div class="format-04-name">SANTI GARCÍA<br>FOUNDER & CULTURAL HACKER</div>
-      </div>
+      <p style="font-size:13.5px;line-height:1.75;color:var(--ink-2);margin-top:26px;max-width:52ch">The mark must survive the smallest size it will ever appear at. Everything above is the same drawing — nothing is redrawn or simplified per size.</p>
     </div>
   </div>
 
-  <div style="background:var(--surface);border:1px solid var(--border);padding:24px;margin-top:20px;border-radius:2px;" class="reveal">
-    <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">INSTAGRAM GRID STRATEGY</div>
-    <p style="font-size:13px;color:var(--grey);line-height:1.7;">Alternate between Format 01 (Manifesto) and Format 02 (Concept) as primary content. Use Format 03 (Comparison) for educational content. Reserve Format 04 (Quote) for personal brand moments. The orange/vintage-TV parody style should be treated as a separate subseries — not mixed into the main feed without transition posts.</p>
-  </div>
-</section>
+  <dl class="spec reveal" style="margin-top:56px">
+    <div class="spec-row"><dt>Construction</dt><dd>All values relative to the ring diameter <code>s</code>.</dd></div>
+    <div class="spec-row"><dt>Ring</dt><dd>Outer diameter = <code>s</code> · stroke weight = <strong>0.043 s</strong> · a true circle, never an oval.</dd></div>
+    <div class="spec-row"><dt>Dot</dt><dd>Diameter = <strong>0.10 s</strong> · top edge at <code>0.23 s</code> from the inner edge of the ring.</dd></div>
+    <div class="spec-row"><dt>Stem</dt><dd>Width = <strong>0.088 s</strong> · height = <strong>0.365 s</strong> · top edge at <code>0.40 s</code> from the inner edge · fully rounded caps.</dd></div>
+    <div class="spec-row"><dt>Axis</dt><dd>Dot and stem share the vertical centre of the ring. The gap between them is structural — never close it.</dd></div>
+    <div class="spec-row"><dt>Clear space</dt><dd>One ring diameter on all four sides. Nothing enters it.</dd></div>
+    <div class="spec-row"><dt>Minimum size</dt><dd>24px digital · 8mm print. Below that, drop the wordmark and use the mark alone.</dd></div>
+    <div class="spec-row"><dt>Colour</dt><dd>Signal Green on black · white on black when green is already carrying a signal elsewhere in the composition · black on white.</dd></div>
+    <div class="spec-row"><dt>Finish</dt><dd><strong>Flat. The definitive mark carries no halo.</strong> Signal Green sits directly on black at full strength. The glow belonged to the previous identity — assets still carrying it are regenerated flat.</dd></div>
+    <div class="spec-row"><dt>Never</dt><dd>No glow, no gradient, no bevel, no outline, no drop shadow. Never set the <em>i</em> in a typeface — it is a drawn shape. Never stretch, rotate or recolour.</dd></div>
+  </dl>
 
-<hr class="divider"/>
-
-<!-- 08 STORYTELLING -->
-<section class="section" id="storytelling">
-  <div class="reveal">
-    <div class="section-label">Storytelling</div>
-    <div class="section-number">08 — THE NARRATIVE ARCHITECTURE OF EVERY PIECE OF CONTENT</div>
-    <h2 class="section-title">NAME THE LIE.<br>EXPOSE THE COST.<br><span>GIVE IT A NAME.</span></h2>
-    <p class="section-subtitle">The Unfiltered Narrative Arc</p>
-  </div>
-
-  <div class="arc-grid reveal">
-    <div class="arc-step">
-      <div class="arc-num">01</div>
-      <div class="arc-title">NAME THE LIE</div>
-      <div class="arc-body">State the corporate fiction people accept as normal. Make it specific. Make them recognize themselves.</div>
-      <div class="arc-arrow"></div>
+  <div class="lockups reveal" style="margin-top:56px">
+    <div class="lock">
+      <div class="lbl">01 — Primary</div>
+      <svg><use href="#mk"/></svg>
+      <div class="wm">UNFILTERED</div>
+      <div class="cap">Default, all media.<br>Black ground, green mark.</div>
     </div>
-    <div class="arc-step">
-      <div class="arc-num">02</div>
-      <div class="arc-title">EXPOSE THE COST</div>
-      <div class="arc-body">Show what the lie costs them — talent lost, agility dead, company drifting.</div>
-      <div class="arc-arrow"></div>
+    <div class="lock">
+      <div class="lbl">02 — Vertical lockup</div>
+      <svg><use href="#mk"/></svg>
+      <div class="wm">UNFILTERED<span>HOTELS</span></div>
+      <div class="cap">Vertical name beneath the<br>masterbrand. Never alone.</div>
     </div>
-    <div class="arc-step">
-      <div class="arc-num">03</div>
-      <div class="arc-title">GIVE IT A NAME</div>
-      <div class="arc-body">Brand the problem. "Ghost Ship." "Ferrari Syndrome." "Green-Shifting." The named thing can be fought.</div>
-      <div class="arc-arrow"></div>
-    </div>
-    <div class="arc-step">
-      <div class="arc-num">04</div>
-      <div class="arc-title">THE UNFILTERED FIX</div>
-      <div class="arc-body">One clear, actionable truth. Not a 10-step plan. One thing they can do today.</div>
-      <div class="arc-arrow"></div>
-    </div>
-    <div class="arc-step">
-      <div class="arc-num">05</div>
-      <div class="arc-title">THE INVITATION</div>
-      <div class="arc-body">Not a CTA. An invitation. "You survived the PowerPoint era. Now build what's next."</div>
-    </div>
-  </div>
-
-  <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;margin-top:48px;" class="reveal">THE CONCEPT UNIVERSE — OWNED INTELLECTUAL FRAMEWORKS</div>
-
-  <div class="frameworks-grid reveal">
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 01</div>
-      <div class="framework-title">THE GHOST SHIP</div>
-      <div class="framework-body">Organizations where middle management filters reality from leadership. Symptom: green-shifting. Cure: if it's red, say it's red.</div>
-    </div>
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 02</div>
-      <div class="framework-title">FERRARI SYNDROME</div>
-      <div class="framework-body">High-performance talent trapped in outdated bureaucracy. You don't need a better car. You need to pave the road.</div>
-    </div>
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 03</div>
-      <div class="framework-title">THE NAPKIN TEST</div>
-      <div class="framework-body">If your strategy doesn't fit on a napkin, it's noise. Complexity is where mediocrity hides.</div>
-    </div>
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 04</div>
-      <div class="framework-title">GEN Z PARADOX</div>
-      <div class="framework-body">They aren't lazy. They are optimized. Loyalty is no longer bought with tenure — it's earned through impact.</div>
-    </div>
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 05</div>
-      <div class="framework-title">KILL THE CLOCK</div>
-      <div class="framework-body">Open the books. Value over time. Real reverse mentorship. Three steps to stop punishing efficiency.</div>
-    </div>
-    <div class="framework-card">
-      <div class="framework-num">FRAMEWORK 06</div>
-      <div class="framework-title">MECHANISM OF TRUTH</div>
-      <div class="framework-body">Kanban WIP-limited execution. TO DO → DOING → DONE. Thoughts into actions at the speed of a jet.</div>
+    <div class="lock light">
+      <div class="lbl">03 — Reversed</div>
+      <svg><use href="#mk-k"/></svg>
+      <div class="wm">UNFILTERED</div>
+      <div class="cap">White ground. Print and<br>light-background co-branding.</div>
     </div>
   </div>
 </section>
 
-<hr class="divider"/>
-
-<!-- 09 TOUCHPOINTS -->
-<section class="section" id="touchpoints">
-  <div class="reveal">
-    <div class="section-label">Touchpoints</div>
-    <div class="section-number">09 — BRAND EXPRESSION ACROSS ALL COMMUNICATION CHANNELS</div>
-    <h2 class="section-title">CONSISTENT.<br><span>EVERYWHERE.</span></h2>
-    <p class="section-subtitle">From Instagram to business card — one truth.</p>
+<!-- ================= 12 AVATARS ================= -->
+<section class="section" id="avatars">
+  <div class="sec-head reveal">
+    <div class="sec-num">12 — Avatars &amp; Profiles</div>
+    <h2 class="sec-title">Same face. <span class="quiet">Every feed.</span></h2>
+    <p class="sec-standfirst">The profile picture is the mark alone on black. Never a photo. Never a wordmark. Never a per-channel variant.</p>
   </div>
 
-  <div class="touchpoints-grid reveal">
-    <div class="tp-card">
-      <div class="tp-icon">01 — INSTAGRAM</div>
-      <div class="tp-title">SOCIAL</div>
-      <div class="tp-rule">1080×1080px square format</div>
-      <div class="tp-rule">Black primary. Green on 1 in 3 posts max</div>
-      <div class="tp-rule">Manifesto + Concept Card dominant</div>
-      <div class="tp-rule">#UnfilteredMindsets on every post</div>
-      <div class="tp-rule">Alternate dark/darker grid — no bright adjacent posts</div>
+  <dl class="spec reveal">
+    <div class="spec-row"><dt>Composition</dt><dd>The mark occupies roughly <strong>63% of the canvas width</strong> — 680px of a 1080px square. This survives the circular crop every platform applies.</dd></div>
+    <div class="spec-row"><dt>Margin</dt><dd>The ring never touches the edge. The black margin is what makes it legible at 24px.</dd></div>
+    <div class="spec-row"><dt>Format</dt><dd>PNG with the black ground baked in. Transparent avatars invert badly on light interfaces.</dd></div>
+    <div class="spec-row"><dt>Consistency</dt><dd>One file across every platform. Public name, claim, descriptor, location and URL are identical everywhere.</dd></div>
+  </dl>
+
+  <div class="cols-3 reveal" style="margin-top:44px">
+    <div class="cell"><div class="k">Public name</div><p style="color:var(--white)">UNFILTERED</p><p style="margin-top:8px;color:var(--ink-3)">Transitional, only where the migration requires it: <em>UNFILTERED — formerly Unfiltered Mindsets</em>. Never a permanent tagline.</p></div>
+    <div class="cell"><div class="k">Claim</div><p style="color:var(--white)">Think Without Filters · Act Without Friction</p></div>
+    <div class="cell"><div class="k">Descriptor</div><p style="color:var(--white)">AI-Native Strategy Studio</p></div>
+    <div class="cell"><div class="k">Location</div><p style="color:var(--white)">Mallorca · DACH / UK / Nordics</p></div>
+    <div class="cell"><div class="k">Web</div><p style="color:var(--white)">unfiltered-mindsets.com</p></div>
+    <div class="cell"><div class="k">Handles</div><p style="color:var(--white)">@unfilteredmindsets · YouTube @unfilteredmindsetsai</p></div>
+  </div>
+
+  <div class="plats reveal" style="margin-top:44px">
+    <div class="plat">
+      <div class="top"><h3>Instagram</h3><span class="st">Pending</span></div>
+      <div class="dim">Avatar 1080×1080 · Bio ≤150 char</div>
+      <div class="fld"><label>Bio</label><p>AI-Native Strategy Studio
+Think Without Filters · Act Without Friction
+Mallorca · DACH / UK / Nordics</p></div>
+      <div class="fld"><label>Link</label><p>unfiltered-mindsets.com</p></div>
     </div>
-    <div class="tp-card">
-      <div class="tp-icon">02 — KEYNOTE / SLIDES</div>
-      <div class="tp-title">SPEAKING</div>
-      <div class="tp-rule">16:9 widescreen, dark background always</div>
-      <div class="tp-rule">Max 1 big idea per slide</div>
-      <div class="tp-rule">Industrial texture overlays on section openers</div>
-      <div class="tp-rule">Scan lines on transition slides only</div>
-      <div class="tp-rule">Glitch effect on reveal moments only</div>
+    <div class="plat">
+      <div class="top"><h3>LinkedIn</h3><span class="st">Pending</span></div>
+      <div class="dim">Company page · Tagline ≤120 char</div>
+      <div class="fld"><label>Tagline</label><p>AI-Native Strategy Studio · Think Without Filters, Act Without Friction · Mallorca → DACH/UK/Nordics</p></div>
+      <div class="fld"><label>About</label><p>An AI-native strategy studio. We help organisations find the signal in the noise through strategy, AI and systems.
+Think Without Filters. Act Without Friction.</p></div>
     </div>
-    <div class="tp-card">
-      <div class="tp-icon">03 — NEWSLETTER</div>
-      <div class="tp-title">WRITTEN</div>
-      <div class="tp-rule">Structure: Name the lie → Expose → Fix</div>
-      <div class="tp-rule">Subject line: Provocative, under 8 words</div>
-      <div class="tp-rule">No "I hope this finds you well"</div>
-      <div class="tp-rule">First sentence = strongest sentence</div>
-      <div class="tp-rule">Sign-off: "Now you have to live with the truth. — Santi"</div>
+    <div class="plat">
+      <div class="top"><h3>Facebook</h3><span class="st">Pending</span></div>
+      <div class="dim">Page · Marketing consultancy</div>
+      <div class="fld"><label>Short bio</label><p>AI-Native Strategy Studio. No fluff, no filters.</p></div>
+      <div class="fld"><label>Description</label><p>UNFILTERED — AI-Native Strategy Studio.
+Think Without Filters · Act Without Friction.
+Mallorca · DACH / UK / Nordics · unfiltered-mindsets.com</p></div>
     </div>
-    <div class="tp-card">
-      <div class="tp-icon">04 — WEBSITE</div>
-      <div class="tp-title">DIGITAL</div>
-      <div class="tp-rule">Hero: Single statement + brain logo. No carousel</div>
-      <div class="tp-rule">Navigation: Max 5 items. Plain language only</div>
-      <div class="tp-rule">CTA: "Get your Reality Check" not "Contact Us"</div>
-      <div class="tp-rule">No stock photography of suits shaking hands</div>
-      <div class="tp-rule">Footer: Brain mark + tagline + email only</div>
+    <div class="plat">
+      <div class="top"><h3>TikTok</h3><span class="st">Pending</span></div>
+      <div class="dim">Avatar 1080×1080 · Bio ≤80 char</div>
+      <div class="fld"><label>Bio</label><p>AI-native strategy studio. Think without filters, act without friction.</p></div>
+      <div class="fld"><label>Link</label><p>unfiltered-mindsets.com</p></div>
     </div>
-    <div class="tp-card">
-      <div class="tp-icon">05 — MERCHANDISE</div>
-      <div class="tp-title">PHYSICAL</div>
-      <div class="tp-rule">Black garment only. Green or white print</div>
-      <div class="tp-rule">Display font, all caps — concept names</div>
-      <div class="tp-rule">"KILL THE CLOCK" · "BUILD. DISRUPT. REPEAT."</div>
-      <div class="tp-rule">Brain mark: Front chest. Small, centered, green</div>
-      <div class="tp-rule">No logo on sleeves — hashtag on inside collar tag</div>
+    <div class="plat">
+      <div class="top"><h3>YouTube</h3><span class="st live">Live</span></div>
+      <div class="dim">Avatar 800×800 · Banner 2560×1440</div>
+      <div class="fld"><label>Handle</label><p>@unfilteredmindsetsai</p></div>
+      <div class="fld"><label>Assets</label><p>yt-avatar.png · yt-banner-channel.png</p></div>
+      <div class="fld"><label>Note</label><p>Description still carries the pre-pivot descriptor. Update to "AI-Native Strategy Studio".</p></div>
     </div>
-    <div class="tp-card">
-      <div class="tp-icon">06 — BUSINESS CARD</div>
-      <div class="tp-title">CARD</div>
-      <div class="tp-rule">85×55mm · Name + "Founder & Resident Cultural Hacker"</div>
-      <div class="tp-rule">Back: "If it doesn't fit on a napkin, it's noise."</div>
-      <div class="tp-rule">Material: Matte black, spot UV on green elements</div>
-      <div class="tp-rule">No QR code. Email only.</div>
-      <div class="tp-rule">The napkin IS the card.</div>
+    <div class="plat">
+      <div class="top"><h3>Banner safe area</h3></div>
+      <div class="dim">Any wide header</div>
+      <div class="fld"><label>Rule</label><p>Canvas 2560×1440. All type and the wordmark live inside a centred 1546×423 safe box — the only region visible on mobile.</p></div>
+      <div class="fld"><label>Stack order</label><p>Kicker → wordmark → hairline rule → claim → URL.</p></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:56px">
+    <div class="sec-num" style="margin-bottom:22px">Asset kit — re-render, never redraw</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>File</th><th>Use</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td class="f">icon.png</td><td>Mark on black</td><td class="d">800×800</td></tr>
+          <tr><td class="f">icon-t.png</td><td>Mark, transparent — for overlays</td><td class="d">800×800</td></tr>
+          <tr><td class="f">avatar-social.png</td><td>Profile picture — IG · FB · TikTok · LinkedIn · X</td><td class="d">1080×1080</td></tr>
+          <tr><td class="f">yt-avatar.png</td><td>YouTube profile picture</td><td class="d">800×800</td></tr>
+          <tr><td class="f">horiz-dark.png</td><td>Horizontal lockup</td><td class="d">3100×780</td></tr>
+          <tr><td class="f">horiz-light.png</td><td>Horizontal lockup, light ground</td><td class="d">3100×780</td></tr>
+          <tr><td class="f">stacked-dark.png</td><td>Stacked lockup + claim</td><td class="d">2100×1600</td></tr>
+          <tr><td class="f">wordmark.png</td><td>Wordmark only, transparent</td><td class="d">2400×520</td></tr>
+          <tr><td class="f">claim-tagline.png</td><td>Hero — Think Without Filters / Act Without Friction</td><td class="d">2560×1440</td></tr>
+          <tr><td class="f">yt-banner-channel.png</td><td>YouTube channel banner</td><td class="d">2560×1440</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="spec" style="margin-top:32px">
+      <div class="spec-row"><dt>Source of truth</dt><dd>Every asset renders from one parametric HTML source — <strong>_source_brand-template.html</strong> — called with an <code>?a=</code> parameter. Nothing is drawn by hand.</dd></div>
+      <div class="spec-row"><dt>New sizes</dt><dd>Re-render at the target resolution. Never upscale a PNG, never patch one by hand.</dd></div>
+      <div class="spec-row"><dt>Location</dt><dd>COMPANY PITCH / Brand_Kit — alongside the profile copy files.</dd></div>
+      <div class="spec-row"><dt>Vector master</dt><dd>None exists. Generate the SVG from the construction ratios in section 11 — they are the specification of record.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 13 PUBLISHING ================= -->
+<section class="section" id="publishing">
+  <div class="sec-head reveal">
+    <div class="sec-num">13 — Publishing &amp; Applications</div>
+    <h2 class="sec-title">A publishing system, <span class="quiet">not a content calendar.</span></h2>
+  </div>
+
+  <div class="cols-3 reveal">
+    <div class="cell"><div class="k">Format</div><h3>The Signal</h3><p>Major brand films and editorial releases.</p></div>
+    <div class="cell"><div class="k">Format</div><h3>Signals</h3><p>The recurring newsletter and ongoing strategic observations.</p></div>
+    <div class="cell"><div class="k">Format</div><h3>Field Notes</h3><p>Cases, observations and lessons from real work.</p></div>
+    <div class="cell"><div class="k">Format</div><h3>Playbooks</h3><p>Practical frameworks, systems and methods.</p></div>
+    <div class="cell"><div class="k">Format</div><h3>Lab Notes</h3><p>Experiments, research and emerging thinking.</p></div>
+    <div class="cell"><div class="k">Format</div><h3>Live</h3><p>Keynotes, workshops, events and conversations.</p></div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Brand film</div>
+    <div class="prose">
+      <p>Films should feel closer to editorial essays than advertisements. Observation before promotion. Ideas before products. Tension before explanation. No fake futurism, no technology worship, no commercial clichés, no voice-of-god narration. <strong>The film should leave the audience thinking, not merely informed.</strong></p>
+    </div>
+    <div class="stack-list" style="margin-top:32px">
+      <div class="stack-item"><div class="idx">01</div><div><h3>The World Has Enough Noise</h3></div></div>
+      <div class="stack-item"><div class="idx">02</div><div><h3>Signal Over Noise</h3></div></div>
+      <div class="stack-item"><div class="idx">03</div><div><h3>Thinking Is A Competitive Advantage</h3></div></div>
+      <div class="stack-item"><div class="idx">04</div><div><h3>AI Needs Better Questions</h3></div></div>
+      <div class="stack-item"><div class="idx">05</div><div><h3>The Future Belongs To Better Decisions</h3></div></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Digital experience</div>
+    <div class="prose">
+      <p>The website should feel like opening a system without becoming a fake operating system. Black first. Large typography. Editorial spacing. Minimal interaction. Cursor. <code>READY_</code>. Status. Signal. Interaction should feel deliberate, navigation should remain simple. <strong>No agency website tropes.</strong></p>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Application principles</div>
+    <div class="stack-list">
+      <div class="stack-item"><div class="idx">01</div><div><h3>Keynotes</h3><p>One idea per moment. Strong pacing. Minimal decoration.</p></div></div>
+      <div class="stack-item"><div class="idx">02</div><div><h3>Documents</h3><p>Editorial hierarchy. Clear structure. Strong opening and closing statements.</p></div></div>
+      <div class="stack-item"><div class="idx">03</div><div><h3>LinkedIn</h3><p>Authority over frequency. Every post should reinforce one belief.</p></div></div>
+      <div class="stack-item"><div class="idx">04</div><div><h3>Instagram</h3><p>Visual discipline over trend participation.</p></div></div>
+      <div class="stack-item"><div class="idx">05</div><div><h3>X</h3><p>Ideas compressed to their clearest form.</p></div></div>
+      <div class="stack-item"><div class="idx">06</div><div><h3>Newsletter</h3><p>Signal, not summary. Publish what changes the reader's perspective.</p></div></div>
+      <div class="stack-item"><div class="idx">07</div><div><h3>Reports</h3><p>Make decisions easier, not just information available.</p></div></div>
+      <div class="stack-item"><div class="idx">08</div><div><h3>Proposals</h3><p>Lead with the problem and the judgment, not the credentials.</p></div></div>
+      <div class="stack-item"><div class="idx">09</div><div><h3>Workshops</h3><p>Make thinking visible. Create decisions, not theatre.</p></div></div>
+      <div class="stack-item"><div class="idx">10</div><div><h3>Film</h3><p>Build tension around an idea. Avoid product demonstrations disguised as storytelling.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- MANIFESTO BAND -->
-<div class="manifesto-band">
-  <p>IF IT'S RED, WE SAY IT'S RED.</p>
+<!-- ================= 14 NEVER ================= -->
+<section class="section" id="never">
+  <div class="sec-head reveal">
+    <div class="sec-num">14 — Things We Never Do</div>
+    <h2 class="sec-title">These are not aesthetic preferences. <span class="quiet">They protect the brand from becoming the category.</span></h2>
+  </div>
+  <div class="never reveal">
+    <span>No cyberpunk</span><span>No gradients</span><span>No glassmorphism</span>
+    <span>No glowing technology effects</span><span>No AI clichés</span><span>No robots</span>
+    <span>No brains</span><span>No circuits</span><span>No neural-network graphics</span>
+    <span>No startup blue</span><span>No fake futuristic interfaces</span><span>No decorative motion</span>
+    <span>No unnecessary complexity</span><span>No visual noise</span><span>No generic consultancy diagrams</span>
+    <span>No corporate stock imagery</span><span>No excessive iconography</span><span>No meaningless data visualisation</span>
+    <span>No trend participation without strategic reason</span><span>No technology for theatre</span>
+  </div>
+
+  <div class="naming-block reveal" style="margin-top:36px">
+    <div class="naming-title">One qualification — analogue texture in film</div>
+    <div class="naming-rule"><strong>Analog texture can tell a story. It cannot become decoration.</strong></div>
+    <div class="naming-rule">Interference, analogue television, tape artefacts and signal degradation remain available to <strong>film and narrative work</strong> where the concept genuinely calls for them. Signal loss is, after all, the brand's own subject.</div>
+    <div class="naming-rule">What is prohibited is turning them into permanent identity: glitch as a logo treatment, scan lines as a background, neon as a brand finish. <strong>A device that appears because it means something is craft. The same device applied because it looks good is noise.</strong></div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Success metric</div>
+    <div class="prose">
+      <p class="lead">Before seeing the logo, it should feel UNFILTERED.</p>
+      <p>That recognition should come from language, spacing, rhythm, restraint, photography, ideas and decision logic. <strong>The logo confirms the identity. It should not have to create it.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOLUME 02 DIVIDER ================= -->
+<div class="vol-break">
+  <div class="vol-kicker">Volume 02 — Services &amp; Methodology</div>
+  <h2>From clarity <span class="g">to capability.</span></h2>
+  <p>Volume 01 defined how UNFILTERED thinks. Volume 02 defines how that thinking becomes something a client can buy, use and measure.</p>
+  <div class="provisional">
+    <div class="provisional-tag">Approved — 8 August 2026</div>
+    <p>The service architecture below is <strong>approved and closed</strong>. Superseded structures have been removed from this document rather than annotated: the canonical system carries one truth. Pricing is deliberately absent — it lives in the separate <strong>Commercial Playbook (confidential)</strong>.</p>
+  </div>
 </div>
 
-<!-- FOOTER -->
-<footer>
-  <svg class="footer-brain" viewBox="0 0 120 120" fill="none">
-    <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" fill="#39FF14" opacity="0.1"/>
-    <path d="M60 10 C30 10 10 30 10 55 C10 75 25 90 45 95 L60 100 L75 95 C95 90 110 75 110 55 C110 30 90 10 60 10Z" stroke="#39FF14" stroke-width="2" fill="none"/>
-    <line x1="60" y1="10" x2="60" y2="100" stroke="#39FF14" stroke-width="1.5" opacity="0.6"/>
-  </svg>
-  <div class="footer-name">UNFILTERED<span>.</span>MINDSETS</div>
-  <div class="footer-tagline">Humanizing the future of business through radical truth.</div>
-  <div class="footer-links">
-    <span>hello@unfilteredmindsets.com</span>
-    <span>·</span>
-    <span>unfiltered-mindsets.com</span>
-    <span>·</span>
-    <span>#UNFILTEREDMINDSETS</span>
+<!-- ================= 15 OFFER ================= -->
+<section class="section" id="offer">
+  <div class="sec-head reveal">
+    <div class="sec-num">15 — The Offer</div>
+    <h2 class="sec-title">A CEO should understand UNFILTERED <span class="quiet">in sixty seconds.</span></h2>
+    <p class="sec-standfirst">If any of the five answers below is unclear, the offer is not ready.</p>
   </div>
-  <div class="footer-version">BRAND IDENTITY SYSTEM — V1.0 · © UNFILTERED MINDSETS</div>
+
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>What problem do you solve?</h3><p>We help leadership teams identify what matters, make clearer decisions, redesign how the organisation works and use AI where it creates genuine capability.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>What can I hire you to do?</h3><p>Think. Build. Scale. From strategic decisions and AI-native operating models to human intelligence, experience systems and sector transformation.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>How do you work?</h3><p>Small senior teams. Short decision cycles. Real problems. Rapid prototypes. Continuous learning. Strategy moves into reality early.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>What changes when you're done?</h3><p>The organisation should have more than recommendations. It should have clearer decisions, working systems, stronger capabilities and less friction.</p></div></div>
+    <div class="stack-item"><div class="idx">05</div><div><h3>Why should I trust you?</h3><p>UNFILTERED combines business, technology, creativity, human intelligence, operations and leadership experience. We work at the intersection because business problems rarely belong to one discipline.</p></div></div>
+  </div>
+
+  <div class="pull reveal">UNFILTERED helps leadership teams decide what matters, redesign how the organisation works, and use AI to move from strategy to execution faster.</div>
+
+  <div class="reveal">
+    <div class="sec-num" style="margin-bottom:22px">The Noise Test — the portfolio filter</div>
+    <p style="font-size:15px;line-height:1.8;color:var(--ink-2);max-width:60ch;margin-bottom:26px">Not every capability needs to become a service. Before an offer enters the portfolio, it must pass five questions.</p>
+    <div class="cols-3">
+      <div class="cell"><div class="k">01</div><p style="color:var(--white)">Does it solve a real business problem?</p></div>
+      <div class="cell"><div class="k">02</div><p style="color:var(--white)">Does it produce a decision, capability or measurable change?</p></div>
+      <div class="cell"><div class="k">03</div><p style="color:var(--white)">Can its value be explained without jargon?</p></div>
+      <div class="cell"><div class="k">04</div><p style="color:var(--white)">Does UNFILTERED have genuine authority to deliver it?</p></div>
+      <div class="cell"><div class="k">05</div><p style="color:var(--white)">Would the client still value the outcome if the fashionable terminology disappeared?</p></div>
+      <div class="cell"><div class="k">If not</div><p style="color:var(--ink-3)">It does not belong in the portfolio.</p></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">The problems we solve</div>
+    <p style="font-size:15px;line-height:1.8;color:var(--ink-2);max-width:60ch;margin-bottom:26px">Clients rarely wake up wanting a methodology. They experience friction. We start with the problem, not the service catalogue.</p>
+    <div class="never">
+      <span>Too many priorities</span><span>AI initiatives without direction</span>
+      <span>Technology layered onto broken processes</span><span>Slow decisions</span>
+      <span>Disconnected teams</span><span>Strategy that does not translate into execution</span>
+      <span>A brand promise operations cannot deliver</span><span>Generations struggling to work together</span>
+      <span>Customer data without customer understanding</span><span>Content without authority</span>
+      <span>Innovation without an operating model</span><span>Transformation without behavioural change</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 SERVICES ================= -->
+<section class="section" id="services">
+  <div class="sec-head reveal">
+    <div class="sec-num">16 — Core Offers</div>
+    <h2 class="sec-title">Nine offers. <span class="quiet">Three per pillar.</span></h2>
+    <p class="sec-standfirst">Think · Build · Scale is not a funnel — it is an operating rhythm. Clients can enter at any point. The work should always move towards capability.</p>
+  </div>
+
+  <div class="pillars reveal">
+    <div class="pillar">
+      <div class="big">Think</div>
+      <div class="pill-sub">Direction — what should we do?</div>
+      <ul><li>AI-Native Strategy <em>(flagship)</em></li><li>Strategy &amp; Decision Sprints</li><li>Human Intelligence</li></ul>
+      <p>Creates clarity. We interpret change, challenge assumptions, frame the real problem and help leadership make consequential decisions.</p>
+    </div>
+    <div class="pillar">
+      <div class="big">Build</div>
+      <div class="pill-sub">Capability — how should it work?</div>
+      <ul><li>AI Operating Systems</li><li>AI Revenue Systems</li><li>Brand &amp; Experience Systems</li></ul>
+      <p>Turns strategic intent into capability. We redesign operating models, workflows, experiences and systems so decisions move into reality.</p>
+    </div>
+    <div class="pillar">
+      <div class="big">Scale</div>
+      <div class="pill-sub">Performance — how do we make it perform?</div>
+      <ul><li>Systems Governance &amp; Optimisation</li><li>Strategic Brand &amp; Communications Direction</li><li>Capability Building</li></ul>
+      <p>Governs, improves and embeds what was built. Builds internal capability and improves performance through continuous learning.</p>
+    </div>
+  </div>
+
+  <div class="pull reveal">Build creates the system. Scale governs, improves and embeds it.</div>
+
+  <!-- THINK -->
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Think · Flagship offer</div><h3 class="offer-name">AI-Native Strategy</h3></div>
+      <div class="offer-q">Your organisation is using AI. But is it designed for AI?</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">The problem</div><p>Organisations have accumulated AI tools, pilots, licences and experiments. What they lack is a coherent strategic view of where AI should change the business — and where it should not. Adoption without architecture creates another layer of organisational noise.</p></div>
+      <div class="offer-col"><div class="ok">The intervention</div><p>We begin with business priorities rather than tools, examining strategic priorities, decision flows, customer experience, knowledge, processes, workflows, people, technology, data and governance. Then we identify the few AI-native opportunities capable of changing the system.</p></div>
+      <div class="offer-col"><div class="ok">Output — AI-Native Strategic Blueprint</div><p>Strategic thesis · priority opportunity map · decision and workflow implications · operating-model implications · human / AI responsibility model · pilot recommendations · implementation roadmap · success measures.</p></div>
+      <div class="offer-col"><div class="ok">Boundary</div><p>Strategy answers <strong>where and why</strong>. AI Operating Systems answers <strong>how the work functions</strong>. The two do not merge and are not sold in a mandatory sequence — a client may need only one.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Think</div><h3 class="offer-name">Strategy &amp; Decision Sprints</h3></div>
+      <div class="offer-q">One problem. A short, intense cycle. One clear decision.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">The problem</div><p>Some strategic problems do not need a six-month engagement. They need focus. The organisation usually already possesses most of the information. What is missing is clarity.</p></div>
+      <div class="offer-col"><div class="ok">The intervention</div><p>We gather the signal, challenge assumptions, frame the decision, expose trade-offs, create options, test the strongest direction and force clarity around what happens next. Typical duration 5–10 working days.</p></div>
+      <div class="offer-col"><div class="ok">Output — Decision Brief</div><p>Problem definition · relevant signal · critical assumptions · strategic options · trade-offs · recommendation · decision rationale · 90-day action plan.</p></div>
+      <div class="offer-col"><div class="ok">Why UNFILTERED</div><p>Our role is not to arrive with the answer before understanding the problem. Questions before answers. Signal before scale.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Think</div><h3 class="offer-name">Human Intelligence</h3></div>
+      <div class="offer-q">AI is changing how organisations work. Human intelligence determines whether they work.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">The problem</div><p>Technology changes faster than organisational behaviour, and several generations work inside the same organisation with different expectations. The problem is not that generations are different — it is that organisations expect them to work in the same way.</p></div>
+      <div class="offer-col"><div class="ok">The intervention</div><p>Develops the capabilities that gain value as machine intelligence becomes abundant: judgment, curiosity, critical thinking, creativity, empathy, communication, storytelling, taste, leadership, collaboration. Leadership advisory, facilitated workshops and cultural operating design.</p></div>
+      <div class="offer-col"><div class="ok">Programmes</div><p><strong>Generations Unfiltered</strong> · <strong>Leading Gen Z</strong> · <strong>Culture by Design</strong>. Note the routing rule: the keynote and the short workshop belong to Mindsets, the multi-week programme to Academy, the in-company intervention here.</p></div>
+      <div class="offer-col"><div class="ok">The output</div><p>Leadership principles · team working agreements · generational collaboration map · culture behaviour system · Human Intelligence capability framework · manager playbook · workshop action plan.</p></div>
+    </div>
+  </div>
+
+  <!-- BUILD -->
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Build</div><h3 class="offer-name">AI Operating Systems</h3></div>
+      <div class="offer-q">Stop adding AI to old ways of working.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">The problem</div><p>Many organisations place AI on top of processes designed for another era. The result is faster activity without better outcomes. More tools, more outputs, more complexity.</p></div>
+      <div class="offer-col"><div class="ok">The intervention</div><p>Changes how the organisation works <strong>internally</strong> — workflows, decisions, knowledge, governance. We ask what should disappear, what should be redesigned, what AI should accelerate, where humans must retain judgment, what becomes automatic and what needs a new decision rule.</p></div>
+      <div class="offer-col"><div class="ok">The model</div><p><strong style="color:var(--ink-3)">Before</strong><br>Meeting → Email → Spreadsheet → Presentation → Approval → Revision → Dashboard<br><br><strong>After</strong><br>Signal → AI Intelligence → Human Judgment → Decision → Workflow → Measurement → Learning</p></div>
+      <div class="offer-col"><div class="ok">Output — AI Operating System Blueprint</div><p>Current-state friction map · future-state workflow design · human / AI responsibility model · knowledge architecture · decision architecture · automation opportunities · governance requirements · pilot specification · implementation roadmap.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Build</div><h3 class="offer-name">AI Revenue Systems</h3></div>
+      <div class="offer-q">Capture · Qualify · Convert · Recover · Grow</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">What it is</div><p>Uses AI to <strong>capture, convert and recover external demand</strong>. The outward-facing counterpart to AI Operating Systems, which works inward.</p></div>
+      <div class="offer-col"><div class="ok">Includes</div><p>Conversational booking agents · WhatsApp · lead qualification · out-of-hours capture · upsell and cross-sell · recovery of abandoned demand · hand-off to CRM.</p></div>
+      <div class="offer-col"><div class="ok">Explicitly excludes</div><p>Review response and reputation management. Those live inside Social Intelligence &amp; Care, within Brand &amp; Experience Systems.</p></div>
+      <div class="offer-col"><div class="ok">The boundary that matters</div><p>AI Operating Systems changes how the organisation works. AI Revenue Systems changes how demand reaches it and converts. Do not blur them in a proposal.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Build</div><h3 class="offer-name">Brand &amp; Experience Systems</h3></div>
+      <div class="offer-q">Strategy should be visible in the experience.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">The problem</div><p>Brand defines a promise. Marketing communicates it. Operations deliver something else. Digital adds another layer. Customer service reacts to the gaps. The customer experiences the entire system at once.</p></div>
+      <div class="offer-col"><div class="ok">The intervention</div><p>Connects strategic intent with where customers and employees actually experience the organisation: positioning, brand behaviour, journeys, digital experience, content, social interaction, service design, operations, culture, measurement. The objective is not visual consistency — it is <strong>behavioural coherence</strong>.</p></div>
+      <div class="offer-col"><div class="ok">↳ Social Intelligence &amp; Care</div><p>A proprietary specialist capability <strong>inside this offer, not a separate line</strong>: social listening · customer care · reputation · escalation · service recovery · customer insight · operational feedback · measurement. This is where <strong>R.E.P.L.Y.</strong>, the escalation models, response governance and the Social Care labs live. <em>The conversation is part of the experience.</em></p></div>
+      <div class="offer-col"><div class="ok">The output</div><p>Strategic experience principles · customer friction map · brand behaviour framework · priority journey redesign · digital / physical alignment · content and interaction principles · operating implications · measurement framework.</p></div>
+    </div>
+  </div>
+
+  <!-- SCALE -->
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Scale</div><h3 class="offer-name">Systems Governance &amp; Optimisation</h3></div>
+      <div class="offer-q">For systems that already exist.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">Applies to</div><p>AI Operating Systems · AI Revenue Systems · experience systems · workflows already built.</p></div>
+      <div class="offer-col"><div class="ok">What it does</div><p>Governance, performance, iteration, measurement and evolution. A built system that nobody governs decays into noise.</p></div>
+      <div class="offer-col"><div class="ok">Absorbs</div><p>What was previously drafted as "Continuous Optimisation".</p></div>
+      <div class="offer-col"><div class="ok">Principle</div><p>Build creates the system. Scale governs, improves and embeds it.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Scale</div><h3 class="offer-name">Strategic Brand &amp; Communications Direction</h3></div>
+      <div class="offer-q">We direct the system. Specialists execute within it.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">UNFILTERED owns</div><p>Strategic direction · the creative standard · partner governance · performance and measurement · the client relationship · escalation · accountability for the integrated outcome.</p></div>
+      <div class="offer-col"><div class="ok">Specialists execute</div><p>Social · paid media · PR · influencer · production · media · technology · development · design.</p></div>
+      <div class="offer-col"><div class="ok">Why it exists</div><p>Organisations end up with five agencies and no direction. This offer supplies the missing layer — one strategy, one standard, one measurement frame.</p></div>
+      <div class="offer-col"><div class="ok">Non-negotiable</div><p>We distribute expertise. We never distribute accountability.</p></div>
+    </div>
+  </div>
+
+  <div class="offer reveal">
+    <div class="offer-head">
+      <div><div class="offer-tag">Scale</div><h3 class="offer-name">Capability Building</h3></div>
+      <div class="offer-q">The objective is not dependency. It is transfer.</div>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-col"><div class="ok">What it transfers</div><p>Knowledge, playbooks, training, governance and new ways of working — into the internal team.</p></div>
+      <div class="offer-col"><div class="ok">Why it is a core offer</div><p>Because EMBED is the last phase of the method. Work that cannot survive our exit was never capability.</p></div>
+      <div class="offer-col"><div class="ok">Relationship to Academy</div><p>Capability Building is an in-company intervention. A structured, repeatable programme belongs to Academy. Same knowledge, different vehicle.</p></div>
+      <div class="offer-col"><div class="ok">Test</div><p>Stronger capability is one of the five acceptance criteria. This offer exists to produce it directly.</p></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= 17 METHOD & ENGAGEMENT ================= -->
+<section class="section" id="engagement">
+  <div class="sec-head reveal">
+    <div class="sec-num">17 — Method, Engagement &amp; Delivery</div>
+    <h2 class="sec-title">Signal. Frame. Build. Test. Learn. <span class="quiet">Embed.</span></h2>
+    <p class="sec-standfirst">Strategy should behave more like software. Never static. Continuously tested. Continuously improved.</p>
+  </div>
+
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>Signal</h3><p>Understand what matters.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>Frame</h3><p>Define the problem and the decision.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>Build</h3><p>Create the smallest useful solution.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>Test</h3><p>Put it into reality.</p></div></div>
+    <div class="stack-item"><div class="idx">05</div><div><h3>Learn</h3><p>Use evidence to improve it.</p></div></div>
+    <div class="stack-item"><div class="idx">06</div><div><h3>Embed</h3><p>Turn what works into organisational capability.</p></div></div>
+  </div>
+
+  <div class="naming-block reveal" style="margin-top:32px">
+    <div class="naming-title">Two rules about the method</div>
+    <div class="naming-rule"><strong>There is no DECIDE phase.</strong> Advisory ends in a recommendation or a challenge — the decision belongs to the client. UNFILTERED improves the quality of judgment; it does not replace executive responsibility.</div>
+    <div class="naming-rule"><strong>SCALE is not a method phase.</strong> It is a commercial pillar only. EMBED occupies that position in the method.</div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Engagement models — the model follows the problem, never the reverse</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Duration</th><th>Method path</th></tr></thead>
+        <tbody>
+          <tr><td class="f">Sprint</td><td class="d">1–2 weeks</td><td>Signal → Frame → Build / prototype where appropriate</td></tr>
+          <tr><td class="f">Project</td><td class="d">4–12 weeks</td><td>Signal → Frame → Build → Test → Learn</td></tr>
+          <tr><td class="f">Integrated</td><td class="d">3–6 months</td><td>Full cycle through to Embed</td></tr>
+          <tr><td class="f">Advisory</td><td class="d">Ongoing</td><td>Recurring Signal → Frame → recommendation / challenge</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13.5px;line-height:1.75;color:var(--ink-3);margin-top:18px;max-width:64ch"><strong style="color:var(--white);font-weight:500">"Embedded" is renamed "Integrated"</strong> so it does not collide with the EMBED phase. Integrated means UNFILTERED works temporarily inside the client team to implement, transfer capability and accelerate change.</p>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Delivery model — Senior Core + Specialist Network</div>
+    <div class="cols-3">
+      <div class="cell"><div class="k">UNFILTERED owns</div><ul><li>Strategic direction</li><li>The client relationship</li><li>The standard</li><li>Partner governance</li></ul></div>
+      <div class="cell"><div class="k">UNFILTERED owns</div><ul><li>Measurement and reporting</li><li>Escalation</li><li>The integrated outcome</li></ul></div>
+      <div class="cell"><div class="k">Specialists execute</div><ul><li>PR · paid media · social</li><li>Production · technology</li><li>Development · design · research</li></ul></div>
+    </div>
+    <div class="pull" style="margin-top:44px">We distribute expertise. We never distribute accountability.</div>
+  </div>
+
+  <div class="reveal" style="margin-top:32px">
+    <div class="sec-num" style="margin-bottom:22px">The Acceptance Test — applied to every proposal before it leaves</div>
+    <div class="cols-3">
+      <div class="cell"><div class="k">01</div><h3>Better decision</h3></div>
+      <div class="cell"><div class="k">02</div><h3>Better system</h3></div>
+      <div class="cell"><div class="k">03</div><h3>Stronger capability</h3></div>
+      <div class="cell"><div class="k">04</div><h3>Measurable change</h3></div>
+      <div class="cell"><div class="k">05</div><h3>Removed friction</h3><p>Added in v1.1 to connect with "Act Without Friction".</p></div>
+      <div class="cell"><div class="k">If none</div><p style="color:var(--white)">It is activity. And UNFILTERED does not sell activity.</p></div>
+    </div>
+  </div>
+
+  <div class="naming-block reveal" style="margin-top:56px">
+    <div class="naming-title">Application rules</div>
+    <div class="naming-rule"><strong>No ® and no ™</strong> until registration is granted. EUIPO and OEPM both state that ® denotes a registered mark. Write <strong>UNFILTERED</strong> and <strong>The UNFILTERED Method</strong>, without symbols.</div>
+    <div class="naming-rule"><strong>Two commercial layers.</strong> <em>UNFILTERED Core</em> — strategic and transformation engagements for mid-size and large organisations and leadership teams. <em>UNFILTERED Verticals</em> — more productised sector solutions (Hotels, Restaurants, independent operators via groups). Both are UNFILTERED; what changes is the level of abstraction and engagement.</div>
+    <div class="naming-rule"><strong>Prices do not belong in the Brand Design System.</strong> They live in the separate <em>UNFILTERED Commercial Playbook — Confidential</em>, which does not automatically reach the client.</div>
+  </div>
+</section>
+
+<!-- ================= 18 MINDSETS ================= -->
+<section class="section" id="mindsets">
+  <div class="sec-head reveal">
+    <div class="sec-num">18 — UNFILTERED Mindsets</div>
+    <h2 class="sec-title">Mindsets creates ideas. <span class="quiet">Academy builds capability.</span></h2>
+    <p class="sec-standfirst">Mindsets is a commercial platform, not a vertical: keynotes, workshops and thought leadership. It is not a speaker bureau — it is where the UNFILTERED worldview becomes a shared experience.</p>
+  </div>
+
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>The World Has Enough Noise</h3><p><em>How to think, decide and lead in the age of AI.</em> AI is making intelligence abundant. Judgment becomes the competitive advantage.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>Human Intelligence</h3><p><em>How different generations can actually work together.</em> Generations, culture, leadership and what becomes more human as intelligence becomes more artificial.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>Think Without Filters</h3><p><em>Why better questions beat faster answers.</em> When answers become cheap, questions and judgment become more valuable.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>The Conversation Is The Experience</h3><p><em>Why social care became customer experience.</em> Connects social conversation, reputation, customer experience and operations. The keynote lives here; the R.E.P.L.Y. methodology and the operational intervention live in Brand &amp; Experience Systems.</p></div></div>
+  </div>
+
+  <div class="pull reveal">Keynotes create thought. Workshops create movement.</div>
+
+  <div class="prose reveal">
+    <p>The two can operate independently or as a sequence — <strong>keynote → workshop → sprint → project → advisory</strong> — not as a sales funnel, but as increasing depth around a real organisational problem.</p>
+  </div>
+</section>
+
+<!-- ================= 19 DECISIONS & MIGRATION ================= -->
+<section class="section" id="decisions">
+  <div class="sec-head reveal">
+    <div class="sec-num">19 — Decisions &amp; Migration</div>
+    <h2 class="sec-title">Ten decisions. <span class="quiet">Closed.</span></h2>
+    <p class="sec-standfirst">Every conflict between this system and what came before has been resolved. Recorded here as rules, not as open questions — and paired with the work each one creates.</p>
+  </div>
+
+  <div class="stack-list reveal">
+    <div class="stack-item"><div class="idx">01</div><div><h3>No ® and no ™</h3><p>Written <strong>UNFILTERED</strong> and <strong>The UNFILTERED Method</strong>, without symbols, until registration is resolved. EUIPO and OEPM both state that ® denotes a registered mark.</p></div></div>
+    <div class="stack-item"><div class="idx">02</div><div><h3>The mark is flat</h3><p>Signal Green on black, no halo. The glow belongs to the previous stage. Coherence with the new identity outranks continuity with the old one.</p></div></div>
+    <div class="stack-item"><div class="idx">03</div><div><h3>Glitch, scan lines and neon leave the core system</h3><p>They are not identity. But analogue texture survives as a narrative device in film: <strong>analog texture can tell a story, it cannot become decoration.</strong> This keeps the visual territory of the brand film without contaminating the design system.</p></div></div>
+    <div class="stack-item"><div class="idx">04</div><div><h3>Bebas Neue is retired</h3><p>Space Grotesk · IBM Plex Sans · IBM Plex Mono, confirmed. Older assets are regenerated progressively. We do not preserve visual compatibility with an identity we are replacing.</p></div></div>
+    <div class="stack-item"><div class="idx">05</div><div><h3>The palette closes at three</h3><p>#080808 · #FFFFFF · #39FF14, plus black on white where the ground inverts. No secondary palette in the core system.</p></div></div>
+    <div class="stack-item"><div class="idx">06</div><div><h3>The voice evolves — it does not soften into neutrality</h3><p>Rebel Sage matures rather than disappears. <strong>Provocative, never performative. Challenge assumptions without manufacturing outrage.</strong> The failure mode to guard against is sounding like an elegant minimalist consultancy.</p></div></div>
+    <div class="stack-item"><div class="idx">07</div><div><h3>The proprietary frameworks survive</h3><p>Ghost Ship · Ferrari Syndrome · The Napkin Test · Kill the Clock · Gen Z Paradox · Mechanism of Truth · R.E.P.L.Y. They are not deleted, and they are not forced artificially into the nine offers. They belong to Volume 03.</p></div></div>
+    <div class="stack-item"><div class="idx">08</div><div><h3>The public name migrates to UNFILTERED</h3><p>Decided now, executed progressively. Social profiles, website and company identity all resolve to <strong>UNFILTERED</strong>. Mindsets becomes the keynote and workshop platform. This is a reveal, not a restyling.</p></div></div>
+    <div class="stack-item"><div class="idx">09</div><div><h3>Mindsets equity is preserved and transferred</h3><p><em>UNFILTERED — formerly Unfiltered Mindsets</em> appears only where the migration requires it, never as a permanent tagline. The keynote, workshop and thought-leadership history feeds the masterbrand rather than being abandoned.</p></div></div>
+    <div class="stack-item"><div class="idx">10</div><div><h3>The canonical document carries one truth</h3><p>Superseded architecture is removed, not annotated. A reader must never meet a retired structure first and its correction thirty pages later.</p></div></div>
+  </div>
+
+  <div class="reveal" style="margin-top:64px">
+    <div class="sec-num" style="margin-bottom:22px">Migration — the work these decisions create</div>
+    <div class="cols-3">
+      <div class="cell"><div class="k">Assets</div><h3>Regenerate flat</h3><p>Every Brand Kit file carrying the glow. The avatar geometry is unaffected — only the finish changes.</p></div>
+      <div class="cell"><div class="k">Assets</div><h3>Reset the typography</h3><p>Lockups, banners and claim assets still set in the retired display face.</p></div>
+      <div class="cell"><div class="k">Naming</div><h3>Migrate the profiles</h3><p>Instagram, LinkedIn, Facebook, TikTok and YouTube to UNFILTERED, preserving handles, URLs, redirects and SEO where they carry equity.</p></div>
+      <div class="cell"><div class="k">Documents</div><h3>Rebuild Volume 02</h3><p>Remove the superseded architecture from the source document itself so it matches this system.</p></div>
+      <div class="cell"><div class="k">Domain</div><h3>Resolve the masterbrand domain</h3><p>The current domain continues through the transition. The end state is an UNFILTERED masterbrand domain once the right option exists.</p></div>
+      <div class="cell"><div class="k">Next</div><h3>Build Volume 03</h3><p>Intellectual Property &amp; Methods — where the frameworks are properly housed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 20 VOLUME 03 ================= -->
+<section class="section" id="volume03">
+  <div class="sec-head reveal">
+    <div class="sec-num">20 — Volume 03 · In development</div>
+    <h2 class="sec-title">Intellectual Property &amp; Methods. <span class="quiet">The thinking behind the work.</span></h2>
+    <p class="sec-standfirst">The next volume. This is where UNFILTERED stops being a well-positioned studio and starts owning intellectual property — the difference between selling judgment and owning the instruments that produce it.</p>
+  </div>
+
+  <div class="cols-3 reveal">
+    <div class="cell"><div class="k">Will contain</div><h3>The UNFILTERED Method</h3><p>Signal → Frame → Build → Test → Learn → Embed, written properly rather than named.</p></div>
+    <div class="cell"><div class="k">Will contain</div><h3>Proprietary frameworks</h3><p>The named concepts that let a client recognise their own problem.</p></div>
+    <div class="cell"><div class="k">Will contain</div><h3>Diagnostic tools</h3><p>The instruments that turn observation into evidence.</p></div>
+    <div class="cell"><div class="k">Will contain</div><h3>Workshop methodologies</h3><p>How the thinking is made visible in a room.</p></div>
+    <div class="cell"><div class="k">Will contain</div><h3>Decision tools &amp; canvases</h3><p>The artefacts a client keeps after we leave.</p></div>
+    <div class="cell"><div class="k">Will contain</div><h3>Playbooks</h3><p>What makes the work repeatable without making it generic.</p></div>
+  </div>
+
+  <div class="reveal" style="margin-top:56px">
+    <div class="sec-num" style="margin-bottom:22px">Held for Volume 03 — active IP, not deprecated</div>
+    <div class="stack-list">
+      <div class="stack-item"><div class="idx">01</div><div><h3>The Ghost Ship</h3><p>Organisations where middle management filters reality from leadership. Symptom: green-shifting. Cure: if it's red, say it's red.</p></div></div>
+      <div class="stack-item"><div class="idx">02</div><div><h3>Ferrari Syndrome</h3><p>High-performance talent trapped in outdated bureaucracy. You don't need a better car. You need to pave the road.</p></div></div>
+      <div class="stack-item"><div class="idx">03</div><div><h3>The Napkin Test</h3><p>If the strategy needs eighty slides to become clear, it probably isn't clear yet.</p></div></div>
+      <div class="stack-item"><div class="idx">04</div><div><h3>Kill the Clock</h3><p>Value over time. Three moves to stop punishing efficiency.</p></div></div>
+      <div class="stack-item"><div class="idx">05</div><div><h3>Gen Z Paradox</h3><p>They aren't lazy. They are optimised. Loyalty is no longer bought with tenure — it is earned through impact.</p></div></div>
+      <div class="stack-item"><div class="idx">06</div><div><h3>Mechanism of Truth</h3><p>WIP-limited execution. Thoughts into actions without the ceremony in between.</p></div></div>
+      <div class="stack-item"><div class="idx">07</div><div><h3>R.E.P.L.Y.</h3><p>The social care response system. Read the room · Empathize, don't defend · Prioritize the blast radius · Lay the AI line · Yield to a human. Authored in-house; it is not an inherited corporate system.</p></div></div>
+    </div>
+    <div class="naming-block" style="margin-top:32px">
+      <div class="naming-title">Two rules while Volume 03 is written</div>
+      <div class="naming-rule">These frameworks are <strong>proprietary and in active use</strong>. They are not retired and must not be treated as legacy material.</div>
+      <div class="naming-rule">They are <strong>not retrofitted into the nine core offers</strong> to justify their existence. A framework earns its place in a proposal when it explains the client's problem — not because the portfolio needs decorating.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NORTH STAR ================= -->
+<div class="northstar">
+  <h2>Does this reduce noise <span class="g">or create more noise?</span></h2>
+  <p>If it creates noise,<br>it does not belong in UNFILTERED.</p>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-top">
+    <svg><use href="#mk"/></svg>
+    <div class="nm">UNFILTERED</div>
+  </div>
+  <div class="foot-meta">
+    <span>AI-Native Strategy Studio</span>
+    <span>Think Without Filters · Act Without Friction</span>
+    <span>unfiltered-mindsets.com</span>
+  </div>
+  <div class="foot-ver">Brand Design System · Version 3.1 · Volume 01 Foundation · Volume 02 Services &amp; Methodology · Creative direction: Santiago García Solimei · Status: core system approved, further volumes in development · Supersedes all previous versions</div>
 </footer>
 
 <script>
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('visible');
-  });
-}, {threshold: 0.08});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+(function(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('visible'); io.unobserve(el); }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) show(e.target); });
+  }, {threshold: 0.06});
+  els.forEach(function(el){ io.observe(el); });
+
+  // Anything at or above the fold is revealed unconditionally, so jumping via
+  // the nav or scrolling fast never leaves a block stuck at opacity 0.
+  function sweep(){
+    for(var i=0;i<els.length;i++){
+      var el = els[i];
+      if(el.classList.contains('visible')) continue;
+      if(el.getBoundingClientRect().top < window.innerHeight) show(el);
+    }
+  }
+  window.addEventListener('scroll', sweep, {passive:true});
+  window.addEventListener('resize', sweep);
+  window.addEventListener('hashchange', function(){ setTimeout(sweep, 60); });
+  window.addEventListener('load', function(){ sweep(); setTimeout(sweep, 120); });
+  sweep();
+})();
 </script>
 </body>
 </html>
