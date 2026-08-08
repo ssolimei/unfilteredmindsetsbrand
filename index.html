@@ -468,6 +468,81 @@ footer{border-top:1px solid var(--line);padding:60px var(--gut);max-width:var(--
   html{scroll-behavior:auto;}
 }
 
+/* ---------- PRINT / PDF ANNEX ----------
+   The page is a 45k-px scrolling document with JS-revealed blocks.
+   Without this, printing yields blank pages (.reveal stays at opacity 0)
+   and components split across page breaks. */
+@media print{
+  /* margin:0 — the @page margin area is never painted, so a dark document
+     must bleed to the edge and carry its own internal padding */
+  @page{ size:A4 portrait; margin:0; }
+
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  html,body{ background:var(--void) !important; overflow:visible !important; }
+
+  /* JS never runs to completion in a print context — force everything visible */
+  .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+  .ready i{ animation:none !important; }
+
+  nav{ display:none !important; }
+
+  .hero{
+    min-height:auto; max-width:none;
+    padding:32mm 16mm 20mm;
+    break-after:page; page-break-after:always;
+  }
+  .hero h1{ font-size:40pt; margin-bottom:14mm; }
+  .hero-meta{ margin-bottom:22mm; }
+  .hero-def{ gap:10mm; }
+
+  .section{
+    max-width:none; border-top:none;
+    padding:18mm 16mm 22mm;
+    break-before:page; page-break-before:always;
+  }
+  .sec-head{ margin-bottom:9mm; }
+  .sec-title{ font-size:22pt; }
+  .sec-standfirst{ font-size:10.5pt; }
+  .vol-break,.northstar,footer{
+    max-width:none; padding:18mm 16mm 22mm;
+    break-before:page; page-break-before:always;
+  }
+  .northstar{ padding-top:60mm; }
+
+  /* keep components whole */
+  .cell,.couplet,.pillar,.vert,.plat,.offer,.naming-block,.stack-item,
+  .type-spec,.sw,.lock,.mark-lab,.provisional,.open,.open-item,.vs-row,
+  .spec-row,.punch,.pull,.clearspace,.arch-master,.tbl-wrap,.avatar-hero{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  h1,h2,h3,.sec-title,.offer-name,.pillar .big{ break-after:avoid; page-break-after:avoid; }
+
+  /* portrait needs fewer columns */
+  .cols-3,.pillars,.swatches,.plats,.lockups,.verticals,.offer-grid,.couplets{
+    grid-template-columns:repeat(2,1fr) !important;
+  }
+  .mark-lab{ grid-template-columns:1fr; gap:10mm; }
+  .spec-row{ grid-template-columns:150px 1fr; }
+
+  /* tighten body copy for paper */
+  .prose p,.cell p,.offer-col p,.stack-item p,.naming-rule{ font-size:9.5pt; line-height:1.6; }
+  .pull{ font-size:18pt; margin:8mm 0; }
+  .punch{ font-size:8.5pt; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* running footer — fixed elements repeat on every printed page in Chrome */
+  .print-footer{
+    display:block !important;
+    position:fixed; bottom:8mm; left:16mm; right:16mm;
+    font-family:var(--f-mono); font-size:7pt; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--ink-3);
+    border-top:1px solid var(--line); padding-top:3mm;
+  }
+  .print-footer span{ float:right; color:var(--signal); }
+}
+.print-footer{ display:none; }
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1000px){
   .hero-def{grid-template-columns:1fr;gap:22px;}
@@ -507,6 +582,8 @@ footer{border-top:1px solid var(--line);padding:60px var(--gut);max-width:var(--
     <rect x="54.7" y="53.2" width="10.6" height="43.8" rx="5.3" fill="#080808"/>
   </symbol>
 </svg>
+
+<div class="print-footer">UNFILTERED · Brand Design System v3.1 · Annex to the Unfiltered OS<span>unfilteredbrand.netlify.app</span></div>
 
 <nav>
   <div class="nav-logo"><svg><use href="#mk"/></svg>UNFILTERED</div>
